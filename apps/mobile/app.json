@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Folio",
+    "slug": "folio",
+    "scheme": "folio",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#000000",
+    "ios": {
+      "bundleIdentifier": "app.folio.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.folio.mobile",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-web-browser",
+      "expo-secure-store",
+      "expo-localization",
+      "expo-image",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Folio uses the camera to photograph receipts.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Folio attaches receipt photos you choose to your bills."
+        }
+      ],
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  }
+}

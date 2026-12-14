@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient, type QueryClient, type UseQueryOptions } from "@tanstack/react-query";
 
 import type { BillListFilter, UploadFile } from "../api/client";
 import { attachmentForm } from "../api/client";
 import { subscribeScan, type SubscribeScanOptions } from "../api/sse";
+import { categoryOptions, type CategoryOption } from "../features/categorySearch";
 import type {
   BillInput,
+  Category,
+  Modifier,
   CategoryInput,
   CategoryPatch,
   ConfirmRecurringInput,
@@ -342,4 +345,41 @@ export function useExportJob(ws: string, id: string | undefined, pollMs = 2000) 
     enabled: !!id,
     refetchInterval: (q) => (q.state.data && ["completed", "failed", "expired"].includes(q.state.data.status) ? false : pollMs),
   });
+}
+
+// ---------------------------------------------------------------- lookups (web + mobile)
+
+export interface WorkspaceLookups {
+  categories: Category[];
+  categoryById: Map<string, Category>;
+  options: CategoryOption[];
+  umbrellas: Category[];
+  modifiers: Modifier[];
+  modifierById: Map<string, Modifier>;
+  isLoading: boolean;
+}
+
+/** Categories + modifiers (archived included, for history) with id maps and picker options. */
+export function useWorkspaceLookups(ws: string): WorkspaceLookups {
+  const cats = useCategories(ws, { includeArchived: true });
+  const mods = useModifiers(ws, { includeArchived: true });
+  return useMemo(() => {
+    const categories = cats.data?.categories ?? [];
+    const modifiers = mods.data?.modifiers ?? [];
+    return {
+      categories,
+      categoryById: new Map(categories.map((c) => [c.id, c])),
+      options: categoryOptions(categories),
+      umbrellas: categories.filter((c) => c.parent_id === null && !c.archived).sort((a, b) => a.sort_order - b.sort_order || a.name.localeCompare(b.name)),
+      modifiers,
+      modifierById: new Map(modifiers.map((m) => [m.id, m])),
+      isLoading: cats.isLoading || mods.isLoading,
+    };
+  }, [cats.data, cats.isLoading, mods.data, mods.isLoading]);
+}
+
+/** "Essentials › Food › Fruits" for a category id. */
+export function categoryPath(c: Category | undefined, byId: Map<string, Category>): string {
+  if (!c) return "Uncategorized";
+  return [...c.ancestor_ids.map((id) => byId.get(id)?.name ?? "…"), c.name].join(" › ");
 }

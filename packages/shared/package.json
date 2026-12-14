@@ -14,7 +14,8 @@
     "./tokens": "./src/tokens/index.ts",
     "./api": "./src/api/index.ts",
     "./query": "./src/query/index.ts",
-    "./features": "./src/features/index.ts"
+    "./features": "./src/features/index.ts",
+    "./diagnostics": "./src/diagnostics/index.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",

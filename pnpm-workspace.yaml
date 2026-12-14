@@ -3,3 +3,6 @@ packages:
   - "apps/*"
 minimumReleaseAgeExclude:
   - vite@8.4.3
+allowBuilds:
+  # Ships prebuilt binaries (@parcel/watcher-<platform>); its node-gyp fallback is not needed.
+  "@parcel/watcher": false

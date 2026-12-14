@@ -44,3 +44,4 @@ go.work.sum.bak
 .tilt-dev/
 tilt_modules/
 *.rendered.yaml
+apps/mobile/expo-env.d.ts

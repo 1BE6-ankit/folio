@@ -1,8 +1,42 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "folio-api", "runtimeExecutable": "make", "runtimeArgs": ["run-api"], "port": 8080 },
-    { "name": "folio-ocr-mock", "runtimeExecutable": "make", "runtimeArgs": ["run-ocr-mock"], "port": 8090 },
-    { "name": "folio-web", "runtimeExecutable": "make", "runtimeArgs": ["run-web"], "port": 5173 }
+    {
+      "name": "folio-api",
+      "runtimeExecutable": "make",
+      "runtimeArgs": [
+        "run-api"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "folio-ocr-mock",
+      "runtimeExecutable": "make",
+      "runtimeArgs": [
+        "run-ocr-mock"
+      ],
+      "port": 8090
+    },
+    {
+      "name": "folio-web",
+      "runtimeExecutable": "make",
+      "runtimeArgs": [
+        "run-web"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "folio-mobile",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "--filter",
+        "@folio/mobile",
+        "exec",
+        "expo",
+        "start",
+        "--localhost"
+      ],
+      "port": 8081
+    }
   ]
 }

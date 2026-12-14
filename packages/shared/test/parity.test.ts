@@ -138,3 +138,18 @@ describe("Go parity: computeBill", () => {
     }).toEqual(w);
   });
 });
+
+describe("runtime parity self-check (used on device under Hermes)", () => {
+  it("reports every contract case passing", async () => {
+    const { runParityContract } = await import("../src/diagnostics");
+    const r = runParityContract(parity);
+    expect(r.failures).toEqual([]);
+    expect(r.total).toBeGreaterThan(1300);
+  });
+  it("detects a wrong result", async () => {
+    const { runParityContract } = await import("../src/diagnostics");
+    const broken = JSON.parse(JSON.stringify(parity));
+    broken.compute.find((c: { want?: { net_minor: number } }) => c.want)!.want!.net_minor += 1;
+    expect(runParityContract(broken).failures).toHaveLength(1);
+  });
+});

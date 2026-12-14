@@ -185,6 +185,9 @@
           "value": "folio-dev-pass",
           "temporary": false
         }
+      ],
+      "realmRoles": [
+        "default-roles-folio"
       ]
     }
   ],

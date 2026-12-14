@@ -145,3 +145,15 @@ export function toCssVariables(theme: ThemeName): Record<string, string> {
 export function cssBlock(selector: string, vars: Record<string, string>): string {
   return `${selector} {\n${Object.entries(vars).map(([k, v]) => `  ${k}: ${v};`).join("\n")}\n}`;
 }
+
+/**
+ * Category icon keys stored in categories.icon. Each platform maps every key
+ * to its own lucide component (curated: never the whole icon set), typed as
+ * Record<CategoryIconKey, …> so web and mobile cannot drift.
+ */
+export const CATEGORY_ICON_KEYS = [
+  "home", "cart", "bag", "utensils", "coffee", "apple", "wine", "car", "fuel", "bus", "train", "bike", "plane", "health", "pill", "fitness",
+  "shirt", "gift", "film", "music", "game", "tv", "ticket", "book", "education", "work", "laptop", "phone", "wifi", "power", "light", "water",
+  "laundry", "tools", "pet", "baby", "beauty", "sparkles", "insurance", "bank", "cash", "wallet", "tag", "receipt", "other",
+] as const;
+export type CategoryIconKey = (typeof CATEGORY_ICON_KEYS)[number];

@@ -176,9 +176,11 @@ test-web: ## apps/web gate: typecheck, lint (0 warnings), component tests, stric
 	pnpm --filter @folio/web run test
 	pnpm --filter @folio/web run build
 
-test-mobile: ## Typecheck + test apps/mobile
-	pnpm --filter @folio/mobile run --if-present typecheck
-	pnpm --filter @folio/mobile run --if-present test
+test-mobile: ## apps/mobile gate: typecheck, lint (0 warnings), Jest, Expo config + iOS/Android bundle export
+	pnpm --filter @folio/mobile run typecheck
+	pnpm --filter @folio/mobile run lint
+	pnpm --filter @folio/mobile run test
+	pnpm --filter @folio/mobile run bundle:check
 
 vet: ## go vet every Go module
 	@for m in $(GO_MODULES); do echo "go vet $$m"; (cd $$m && go vet ./...); done
@@ -217,7 +219,7 @@ k8s-validate: realm-validate ## Render both Kustomize overlays and assert invari
 	  echo "gcp-gke must not contain inline Secrets"; exit 1; fi
 	@echo "ok overlay invariants hold"
 
-verify: lint-go build-go test-go sqlc-check install typecheck test-shared test-web k8s-validate ## Gate: every check that needs no Docker
+verify: lint-go build-go test-go sqlc-check install typecheck test-shared test-web test-mobile k8s-validate ## Gate: every check that needs no Docker
 	@echo "ok verify passed"
 
 verify-db: test-api-db ## Gate: PostgreSQL integration tests (needs Docker)
