@@ -1,0 +1,12 @@
+{
+  "name": "@folio/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Folio iOS & Android app (Expo Router + NativeWind) — implemented in Phase 7",
+  "scripts": {
+    "start": "node -e \"console.error('apps/mobile is scaffolded in Phase 7'); process.exit(1)\""
+  },
+  "dependencies": {
+    "@folio/shared": "workspace:*"
+  }
+}

@@ -1,0 +1,64 @@
+# GKE external HTTP(S) load balancer with Google-managed TLS certificates.
+# Reserve the global static IP first:
+#   gcloud compute addresses create folio-ip --global
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: folio
+  annotations:
+    kubernetes.io/ingress.class: gce
+    kubernetes.io/ingress.global-static-ip-name: folio-ip
+    networking.gke.io/managed-certificates: folio-cert
+    networking.gke.io/v1beta1.FrontendConfig: folio-https-redirect
+spec:
+  rules:
+    - host: app.folio.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: folio-web
+                port:
+                  name: http
+    - host: api.folio.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: folio-api
+                port:
+                  name: http
+    - host: auth.folio.example
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: keycloak
+                port:
+                  name: http
+---
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: folio-cert
+spec:
+  domains:
+    - app.folio.example
+    - api.folio.example
+    - auth.folio.example
+---
+apiVersion: networking.gke.io/v1beta1
+kind: FrontendConfig
+metadata:
+  name: folio-https-redirect
+spec:
+  redirectToHttps:
+    enabled: true
+    responseCodeName: MOVED_PERMANENTLY_DEFAULT
+  sslPolicy: folio-modern-tls

@@ -1,0 +1,244 @@
+{
+  "attachment_ids": [
+    "3ec9f58f-2874-4fc2-a40d-b1b45f6db646"
+  ],
+  "attempts": 1,
+  "completed_at": "2026-12-14T18:13:53.740998+01:00",
+  "created_at": "2026-12-14T18:13:53.73334+01:00",
+  "error_message": null,
+  "id": "9309fe95-1aa5-4927-8342-da25a4771618",
+  "provider": "mock",
+  "result": {
+    "attachment_ids": [
+      "3ec9f58f-2874-4fc2-a40d-b1b45f6db646"
+    ],
+    "bill_discount_minor": 0,
+    "bill_draft": {
+      "attachment_ids": [
+        "3ec9f58f-2874-4fc2-a40d-b1b45f6db646"
+      ],
+      "bill_discount_minor": 0,
+      "currency_code": "EUR",
+      "items": [
+        {
+          "category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+          "discount_amount_minor": 0,
+          "display_name": null,
+          "gross_amount_minor": 199,
+          "modifier_ids": [],
+          "quantity": "1",
+          "raw_name": "Bio Blattspinat"
+        },
+        {
+          "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+          "discount_amount_minor": 50,
+          "display_name": null,
+          "gross_amount_minor": 449,
+          "modifier_ids": [],
+          "quantity": "1",
+          "raw_name": "Wassermelone"
+        },
+        {
+          "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+          "discount_amount_minor": 0,
+          "display_name": null,
+          "gross_amount_minor": 100,
+          "modifier_ids": [],
+          "quantity": "0.455",
+          "raw_name": "Bananen"
+        },
+        {
+          "category_id": "01f1d935-8c29-48ee-a50f-d4dcd2ddc711",
+          "discount_amount_minor": 0,
+          "display_name": null,
+          "gross_amount_minor": 345,
+          "modifier_ids": [],
+          "quantity": "1",
+          "raw_name": "ToiPa 8x150Bl"
+        },
+        {
+          "category_id": "8ab08fb9-8609-45aa-8bcf-994dace9f91b",
+          "discount_amount_minor": 0,
+          "display_name": null,
+          "gross_amount_minor": 238,
+          "modifier_ids": [],
+          "quantity": "2",
+          "raw_name": "Milch 1,5%"
+        },
+        {
+          "category_id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4",
+          "discount_amount_minor": 0,
+          "display_name": null,
+          "gross_amount_minor": 25,
+          "modifier_ids": [],
+          "quantity": "1",
+          "raw_name": "Pfand"
+        },
+        {
+          "category_id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4",
+          "discount_amount_minor": 0,
+          "display_name": null,
+          "gross_amount_minor": -75,
+          "modifier_ids": [],
+          "quantity": "1",
+          "raw_name": "Leergut"
+        }
+      ],
+      "merchant_name": "PENNY Markt GmbH",
+      "transaction_date": "2026-11-03"
+    },
+    "computed_total_minor": 1231,
+    "currency_code": "EUR",
+    "currency_detected": true,
+    "duration_ms": 0,
+    "items": [
+      {
+        "alternative_mappings": [],
+        "category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+        "category_source": "mapping",
+        "confidence": 0.97,
+        "default_mapping": {
+          "category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+          "display_name": null,
+          "id": "aae0686d-5e26-4cd6-a1f1-452a541f4af1",
+          "last_used_at": "2026-12-14T18:13:53.676548+01:00",
+          "merchant_match": false,
+          "modifier_ids": [],
+          "normalized_merchant": "penny",
+          "use_count": 1
+        },
+        "discount_amount_minor": 0,
+        "display_name": null,
+        "gross_amount_minor": 199,
+        "modifier_ids": [],
+        "normalized_raw_name": "bio blattspinat",
+        "page": 1,
+        "quantity": "1",
+        "raw_name": "Bio Blattspinat",
+        "suggested_category": "Vegetables",
+        "suggested_category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010"
+      },
+      {
+        "alternative_mappings": [],
+        "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+        "category_source": "mapping",
+        "confidence": 0.95,
+        "default_mapping": {
+          "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+          "display_name": null,
+          "id": "802afce8-199c-4aa8-825c-2baad12a1a2a",
+          "last_used_at": "2026-12-14T18:13:53.676548+01:00",
+          "merchant_match": false,
+          "modifier_ids": [],
+          "normalized_merchant": "penny",
+          "use_count": 1
+        },
+        "discount_amount_minor": 50,
+        "display_name": null,
+        "gross_amount_minor": 449,
+        "modifier_ids": [],
+        "normalized_raw_name": "wassermelone",
+        "page": 1,
+        "quantity": "1",
+        "raw_name": "Wassermelone",
+        "suggested_category": "Fruits",
+        "suggested_category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec"
+      },
+      {
+        "alternative_mappings": [],
+        "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+        "category_source": "model_suggestion",
+        "confidence": 0.9,
+        "default_mapping": null,
+        "discount_amount_minor": 0,
+        "display_name": null,
+        "gross_amount_minor": 100,
+        "modifier_ids": [],
+        "normalized_raw_name": "bananen",
+        "page": 1,
+        "quantity": "0.455",
+        "raw_name": "Bananen",
+        "suggested_category": "Fruits",
+        "suggested_category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec"
+      },
+      {
+        "alternative_mappings": [],
+        "category_id": "01f1d935-8c29-48ee-a50f-d4dcd2ddc711",
+        "category_source": "model_suggestion",
+        "confidence": 0.88,
+        "default_mapping": null,
+        "discount_amount_minor": 0,
+        "display_name": null,
+        "gross_amount_minor": 345,
+        "modifier_ids": [],
+        "normalized_raw_name": "toipa 8x150bl",
+        "page": 1,
+        "quantity": "1",
+        "raw_name": "ToiPa 8x150Bl",
+        "suggested_category": "Household",
+        "suggested_category_id": "01f1d935-8c29-48ee-a50f-d4dcd2ddc711"
+      },
+      {
+        "alternative_mappings": [],
+        "category_id": "8ab08fb9-8609-45aa-8bcf-994dace9f91b",
+        "category_source": "model_suggestion",
+        "confidence": 0.93,
+        "default_mapping": null,
+        "discount_amount_minor": 0,
+        "display_name": null,
+        "gross_amount_minor": 238,
+        "modifier_ids": [],
+        "normalized_raw_name": "milch 1 5%",
+        "page": 2,
+        "quantity": "2",
+        "raw_name": "Milch 1,5%",
+        "suggested_category": "Dairy",
+        "suggested_category_id": "8ab08fb9-8609-45aa-8bcf-994dace9f91b"
+      },
+      {
+        "alternative_mappings": [],
+        "category_id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4",
+        "category_source": "model_suggestion",
+        "confidence": 0.99,
+        "default_mapping": null,
+        "discount_amount_minor": 0,
+        "display_name": null,
+        "gross_amount_minor": 25,
+        "modifier_ids": [],
+        "normalized_raw_name": "pfand",
+        "page": 2,
+        "quantity": "1",
+        "raw_name": "Pfand",
+        "suggested_category": "Drinks",
+        "suggested_category_id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4"
+      },
+      {
+        "alternative_mappings": [],
+        "category_id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4",
+        "category_source": "model_suggestion",
+        "confidence": 0.99,
+        "default_mapping": null,
+        "discount_amount_minor": 0,
+        "display_name": null,
+        "gross_amount_minor": -75,
+        "modifier_ids": [],
+        "normalized_raw_name": "leergut",
+        "page": 2,
+        "quantity": "1",
+        "raw_name": "Leergut",
+        "suggested_category": "Drinks",
+        "suggested_category_id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4"
+      }
+    ],
+    "merchant_name": "PENNY Markt GmbH",
+    "normalized_merchant": "penny markt",
+    "provider": "mock",
+    "raw_total_minor": 1231,
+    "skipped_attachment_ids": [],
+    "total_matches": true,
+    "transaction_date": "2026-11-03",
+    "warnings": []
+  },
+  "started_at": "2026-12-14T18:13:53.737533+01:00",
+  "status": "completed"
+}

@@ -1,0 +1,64 @@
+# Idempotently creates the private receipts bucket once MinIO is reachable.
+# Buckets are private by default; objects are served only via short-lived
+# signed URLs minted by folio-api.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minio-bucket-bootstrap
+  labels:
+    app.kubernetes.io/name: minio-bucket-bootstrap
+spec:
+  backoffLimit: 10
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: minio-bucket-bootstrap
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: bootstrap
+          image: amazon/aws-cli:2.17.0
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              export AWS_ACCESS_KEY_ID="$MINIO_ROOT_USER" AWS_SECRET_ACCESS_KEY="$MINIO_ROOT_PASSWORD"
+              export AWS_DEFAULT_REGION="${S3_REGION:-us-east-1}" HOME=/tmp
+              ep="http://minio:9000"
+              for i in $(seq 1 60); do
+                aws --endpoint-url "$ep" s3api list-buckets >/dev/null 2>&1 && break
+                echo "waiting for minio ($i)"; sleep 2
+              done
+              if aws --endpoint-url "$ep" s3api head-bucket --bucket "$S3_BUCKET" >/dev/null 2>&1; then
+                echo "bucket $S3_BUCKET already exists"
+              else
+                aws --endpoint-url "$ep" s3api create-bucket --bucket "$S3_BUCKET"
+                echo "bucket $S3_BUCKET created (private)"
+              fi
+          env:
+            - name: S3_BUCKET
+              value: folio-receipts
+            - name: S3_REGION
+              value: us-east-1
+          envFrom:
+            - secretRef:
+                name: minio-secrets
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

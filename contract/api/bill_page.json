@@ -1,0 +1,104 @@
+{
+  "bills": [
+    {
+      "accounting_date": "2026-10-09",
+      "accounting_month": "2026-10",
+      "attachments": [],
+      "base_currency": "EUR",
+      "bill_discount_minor": 0,
+      "bill_number": 4,
+      "created_at": "2026-12-14T18:13:53.689557+01:00",
+      "currency_code": "EUR",
+      "effective_amount_minor": 300,
+      "effective_base_amount_minor": 300,
+      "exchange_rate": "1",
+      "gross_amount_minor": 300,
+      "id": "8baac8c0-a8b1-48a5-bd75-bdf7fd6035ff",
+      "is_reconciled": false,
+      "item_count": 0,
+      "items": [],
+      "merchant_name": "Laundry",
+      "modifier_ids": [],
+      "my_share_amount_minor": null,
+      "net_amount_minor": 300,
+      "normalized_merchant": "laundry",
+      "note": null,
+      "overview_category_id": "ae98f2a0-79b6-4d72-ba14-6a2f2670b1fd",
+      "overview_display_name": null,
+      "recurring_template_id": null,
+      "split_divisor": null,
+      "status": "confirmed",
+      "total_discount_minor": 0,
+      "transaction_date": "2026-10-09",
+      "updated_at": "2026-12-14T18:13:53.689557+01:00"
+    },
+    {
+      "accounting_date": "2026-10-05",
+      "accounting_month": "2026-10",
+      "attachments": [
+        {
+          "bill_id": "95a071d8-5f80-42af-83c3-f7d394a2727f",
+          "content_type": "image/webp",
+          "created_at": "2026-12-14T18:13:53.653245+01:00",
+          "height": 48,
+          "id": "b78cea55-a548-4be1-bb87-c8f44f4ae408",
+          "original_filename": "receipt.png",
+          "page_order": 0,
+          "size_bytes": 128,
+          "width": 64
+        }
+      ],
+      "base_currency": "EUR",
+      "bill_discount_minor": 0,
+      "bill_number": 1,
+      "created_at": "2026-12-14T18:13:53.656864+01:00",
+      "currency_code": "EUR",
+      "effective_amount_minor": 2500,
+      "effective_base_amount_minor": 2500,
+      "exchange_rate": "1",
+      "gross_amount_minor": 4999,
+      "id": "95a071d8-5f80-42af-83c3-f7d394a2727f",
+      "is_reconciled": false,
+      "item_count": 1,
+      "items": [
+        {
+          "category_id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+          "discount_amount_minor": 0,
+          "display_name": "Winter jacket",
+          "effective_amount_minor": 2500,
+          "effective_base_amount_minor": 2500,
+          "gross_amount_minor": 4999,
+          "id": "c2d2d2bd-72d7-4853-8467-f2f711cd86ca",
+          "modifier_ids": [
+            "a1e90a24-2c24-403d-b81f-ce3be702be52"
+          ],
+          "my_share_amount_minor": null,
+          "normalized_raw_name": "jacke",
+          "quantity": "1",
+          "raw_name": "Jacke",
+          "sort_order": 0,
+          "split_divisor": null
+        }
+      ],
+      "merchant_name": "TK Maxx",
+      "modifier_ids": [
+        "a1e90a24-2c24-403d-b81f-ce3be702be52"
+      ],
+      "my_share_amount_minor": null,
+      "net_amount_minor": 4999,
+      "normalized_merchant": "tk maxx",
+      "note": "with Alex",
+      "overview_category_id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+      "overview_display_name": "TK-Maxx Clothes",
+      "recurring_template_id": null,
+      "split_divisor": "2",
+      "status": "confirmed",
+      "total_discount_minor": 0,
+      "transaction_date": "2026-10-05",
+      "updated_at": "2026-12-14T18:13:53.656864+01:00"
+    }
+  ],
+  "has_more": true,
+  "limit": 2,
+  "offset": 0
+}

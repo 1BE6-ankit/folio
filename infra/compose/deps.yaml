@@ -1,0 +1,85 @@
+# Standalone dependencies for native development (`make up-deps`):
+# PostgreSQL 16, MinIO (+ bucket bootstrap) and Keycloak — same images, realm
+# and ports as the k3d cluster, so `make run-api` / `run-ocr` / `run-web` /
+# `run-mobile` work against them without Kubernetes.
+name: folio-deps
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-folio}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-folio-dev-db-pass}
+      POSTGRES_DB: ${POSTGRES_DB:-folio}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ../k8s/base/data/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    command: ["server", "/data", "--address", ":9000", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-folio-minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-folio-minio-dev-pass}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+
+  minio-bootstrap:
+    image: amazon/aws-cli:2.17.0
+    depends_on:
+      - minio
+    restart: on-failure
+    environment:
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER:-folio-minio}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD:-folio-minio-dev-pass}
+      AWS_DEFAULT_REGION: ${S3_REGION:-us-east-1}
+      S3_BUCKET: ${S3_BUCKET:-folio-receipts}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        for i in $$(seq 1 60); do aws --endpoint-url http://minio:9000 s3api list-buckets >/dev/null 2>&1 && break; sleep 2; done
+        aws --endpoint-url http://minio:9000 s3api head-bucket --bucket "$$S3_BUCKET" 2>/dev/null \
+          || aws --endpoint-url http://minio:9000 s3api create-bucket --bucket "$$S3_BUCKET"
+        echo "bucket $$S3_BUCKET ready"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      KC_DB: postgres
+      KC_DB_URL_HOST: postgres
+      KC_DB_URL_DATABASE: keycloak
+      KC_DB_USERNAME: ${POSTGRES_USER:-folio}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-folio-dev-db-pass}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin-dev-pass}
+      KC_HOSTNAME: http://localhost:${KEYCLOAK_PORT:-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HTTP_ENABLED: "true"
+      KC_HEALTH_ENABLED: "true"
+      FOLIO_API_ADMIN_CLIENT_SECRET: ${FOLIO_API_ADMIN_CLIENT_SECRET:-folio-api-admin-dev-secret}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-replace-me.apps.googleusercontent.com}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-replace-me}
+      APPLE_CLIENT_ID: ${APPLE_CLIENT_ID:-replace-me.folio.signin}
+      APPLE_CLIENT_SECRET: ${APPLE_CLIENT_SECRET:-replace-me}
+    ports:
+      - "${KEYCLOAK_PORT:-8180}:8080"
+    volumes:
+      - ../keycloak/folio-realm.json:/opt/keycloak/data/import/folio-realm.json:ro
+
+volumes:
+  postgres-data:
+  minio-data:

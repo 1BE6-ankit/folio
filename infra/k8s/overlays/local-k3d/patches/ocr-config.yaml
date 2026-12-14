@@ -1,0 +1,10 @@
+# Local default: real extraction via the Mac's Ollama. Set OCR_PROVIDER=mock
+# (here or via `tilt up -- --ocr-provider=mock`) to work fully offline.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: folio-ocr-config
+data:
+  OCR_PROVIDER: ollama
+  OCR_LOG_LEVEL: debug
+  OLLAMA_BASE_URL: http://host.k3d.internal:11434

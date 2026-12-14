@@ -1,0 +1,15 @@
+{
+  "alternative_mappings": [],
+  "default_mapping": {
+    "category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+    "display_name": null,
+    "id": "aae0686d-5e26-4cd6-a1f1-452a541f4af1",
+    "last_used_at": "2026-12-14T18:13:53.676548+01:00",
+    "merchant_match": true,
+    "modifier_ids": [],
+    "normalized_merchant": "penny",
+    "use_count": 1
+  },
+  "normalized_merchant": "penny",
+  "normalized_raw_name": "bio blattspinat"
+}

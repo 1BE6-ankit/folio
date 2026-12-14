@@ -1,0 +1,11 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+# Runtime config read by the SPA at startup (/config.json): one image for every
+# environment. apiBaseUrl "" = same origin (the ingress routes /api to folio-api).
+configMapGenerator:
+  - name: folio-web-config
+    files:
+      - config.json

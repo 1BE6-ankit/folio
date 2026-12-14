@@ -1,0 +1,75 @@
+{
+  "provider": "mock",
+  "receipt": {
+    "bill_discount_minor": 0,
+    "currency_code": "EUR",
+    "items": [
+      {
+        "confidence": 0.97,
+        "discount_amount_minor": 0,
+        "gross_amount_minor": 199,
+        "page": 1,
+        "quantity": 1,
+        "raw_name": "Bio Blattspinat",
+        "suggested_category": "Vegetables"
+      },
+      {
+        "confidence": 0.95,
+        "discount_amount_minor": 50,
+        "gross_amount_minor": 449,
+        "page": 1,
+        "quantity": 1,
+        "raw_name": "Wassermelone",
+        "suggested_category": "Fruits"
+      },
+      {
+        "confidence": 0.9,
+        "discount_amount_minor": 0,
+        "gross_amount_minor": 100,
+        "page": 1,
+        "quantity": 0.455,
+        "raw_name": "Bananen",
+        "suggested_category": "Fruits"
+      },
+      {
+        "confidence": 0.88,
+        "discount_amount_minor": 0,
+        "gross_amount_minor": 345,
+        "page": 1,
+        "quantity": 1,
+        "raw_name": "ToiPa 8x150Bl",
+        "suggested_category": "Household"
+      },
+      {
+        "confidence": 0.93,
+        "discount_amount_minor": 0,
+        "gross_amount_minor": 238,
+        "page": 2,
+        "quantity": 2,
+        "raw_name": "Milch 1,5%",
+        "suggested_category": "Dairy"
+      },
+      {
+        "confidence": 0.99,
+        "discount_amount_minor": 0,
+        "gross_amount_minor": 25,
+        "page": 2,
+        "quantity": 1,
+        "raw_name": "Pfand",
+        "suggested_category": "Drinks"
+      },
+      {
+        "confidence": 0.99,
+        "discount_amount_minor": 0,
+        "gross_amount_minor": -75,
+        "page": 2,
+        "quantity": 1,
+        "raw_name": "Leergut",
+        "suggested_category": "Drinks"
+      }
+    ],
+    "merchant_name": "PENNY Markt GmbH",
+    "raw_total_minor": 1231,
+    "transaction_date": "2026-11-03"
+  }
+}

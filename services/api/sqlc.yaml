@@ -1,0 +1,66 @@
+# sqlc config for services/api. Regenerate with `make sqlc` (see Makefile).
+# Schema is read from the golang-migrate files (sqlc skips *.down.sql).
+version: "2"
+sql:
+  - engine: postgresql
+    schema: internal/db/migrations
+    queries: internal/db/queries
+    strict_function_checks: true
+    gen:
+      go:
+        package: gen
+        out: internal/db/gen
+        sql_package: pgx/v5
+        emit_json_tags: true
+        json_tags_case_style: snake
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+        emit_methods_with_db_argument: false
+        overrides:
+          - db_type: uuid
+            go_type: github.com/google/uuid.UUID
+          - db_type: uuid
+            nullable: true
+            go_type:
+              import: github.com/google/uuid
+              type: UUID
+              pointer: true
+          - db_type: timestamptz
+            go_type: time.Time
+          - db_type: timestamptz
+            nullable: true
+            go_type:
+              type: time.Time
+              pointer: true
+          - db_type: date
+            go_type: time.Time
+          - db_type: date
+            nullable: true
+            go_type:
+              type: time.Time
+              pointer: true
+          - db_type: ltree
+            go_type: string
+          - db_type: jsonb
+            go_type: encoding/json.RawMessage
+          - db_type: jsonb
+            nullable: true
+            go_type: encoding/json.RawMessage
+          # Generated from accounting_date (never NULL), sqlc assumes nullable.
+          - column: bills.accounting_month
+            go_type: string
+          # Exact fixed-point decimals (implement pgx NumericScanner/Valuer).
+          - column: bills.exchange_rate
+            go_type: github.com/folio/folio/services/api/internal/domain/money.Rate
+          - column: bills.split_divisor
+            go_type:
+              import: github.com/folio/folio/services/api/internal/domain/money
+              type: Divisor
+              pointer: true
+          - column: bill_items.split_divisor
+            go_type:
+              import: github.com/folio/folio/services/api/internal/domain/money
+              type: Divisor
+              pointer: true
+          - column: bill_items.quantity
+            go_type: github.com/folio/folio/services/api/internal/domain/money.Quantity

@@ -1,0 +1,18 @@
+{
+  "ancestor_ids": [
+    "6bcf679e-a860-44f4-b98a-15776a62e22c",
+    "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+    "a854dab4-5dad-4b11-b62c-b3a2058ca8ec"
+  ],
+  "archived": false,
+  "color_hex": null,
+  "depth": 3,
+  "effective_color": "#10B981",
+  "icon": "citrus",
+  "id": "0e7e7f03-5526-4d01-a91c-94f8dad3fc5a",
+  "include_in_baseline": true,
+  "name": "W-Melon",
+  "parent_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+  "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+  "sort_order": 0
+}

@@ -1,0 +1,16 @@
+# Air hot-reload config used by Dockerfile.dev (Tilt live_update syncs sources into /src).
+root = "."
+tmp_dir = "/tmp/air"
+
+[build]
+  cmd = "go build -o /tmp/air/ocr ./cmd/ocr"
+  entrypoint = ["/tmp/air/ocr"]
+  include_ext = ["go", "sql", "yaml"]
+  exclude_dir = ["tmp", "bin", "vendor"]
+  exclude_regex = ["_test\\.go"]
+  delay = 300
+  kill_delay = "2s"
+  send_interrupt = true
+
+[log]
+  time = true

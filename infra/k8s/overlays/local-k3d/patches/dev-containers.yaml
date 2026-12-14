@@ -1,0 +1,53 @@
+# Hot-reload dev images (Air / Vite) write build caches, so the read-only root
+# filesystem used in production is relaxed locally. Still non-root.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: folio-api
+spec:
+  template:
+    spec:
+      containers:
+        - name: api
+          securityContext:
+            readOnlyRootFilesystem: false
+      volumes:
+        # Air's build output and the Go build cache live in /tmp in dev images.
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: folio-ocr
+spec:
+  template:
+    spec:
+      containers:
+        - name: ocr
+          securityContext:
+            readOnlyRootFilesystem: false
+      volumes:
+        # Air's build output and the Go build cache live in /tmp in dev images.
+        - name: tmp
+          emptyDir:
+            sizeLimit: 2Gi
+---
+# Vite dev image runs as the `node` user (uid 1000) instead of nginx (uid 101).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: folio-web
+spec:
+  template:
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: web
+          env:
+            # Vite dev server proxies /api to the in-cluster API (same origin as the ingress).
+            - name: FOLIO_API_PROXY
+              value: http://folio-api

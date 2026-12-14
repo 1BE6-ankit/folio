@@ -1,0 +1,14 @@
+{
+  "attachment_ids": [
+    "3ec9f58f-2874-4fc2-a40d-b1b45f6db646"
+  ],
+  "attempts": 0,
+  "completed_at": null,
+  "created_at": "2026-12-14T18:13:53.73334+01:00",
+  "error_message": null,
+  "id": "9309fe95-1aa5-4927-8342-da25a4771618",
+  "provider": "pending",
+  "result": null,
+  "started_at": null,
+  "status": "pending"
+}

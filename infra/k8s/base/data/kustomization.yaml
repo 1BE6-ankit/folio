@@ -1,0 +1,16 @@
+# Self-hosted stateful dependencies. A Component (not part of the base) so only
+# overlays that run their own data plane include it:
+#   local-k3d -> included   |   gcp-gke -> Cloud SQL + GCS instead
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - postgres.yaml
+  - minio.yaml
+  - minio-bucket-job.yaml
+configMapGenerator:
+  - name: postgres-init
+    files:
+      - init-databases.sql
+    options:
+      labels:
+        app.kubernetes.io/name: postgres

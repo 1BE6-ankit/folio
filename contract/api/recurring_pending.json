@@ -1,0 +1,38 @@
+{
+  "bills": [
+    {
+      "accounting_date": "2026-12-01",
+      "accounting_month": "2026-12",
+      "attachments": [],
+      "base_currency": "EUR",
+      "bill_discount_minor": 0,
+      "bill_number": 1,
+      "created_at": "2026-12-14T18:13:53.705151+01:00",
+      "currency_code": "EUR",
+      "effective_amount_minor": 105000,
+      "effective_base_amount_minor": 105000,
+      "exchange_rate": "1",
+      "gross_amount_minor": 105000,
+      "id": "5819e549-0698-476f-abe1-e436d3f1be73",
+      "is_reconciled": false,
+      "item_count": 0,
+      "items": [],
+      "merchant_name": "Vonovia",
+      "modifier_ids": [],
+      "my_share_amount_minor": null,
+      "net_amount_minor": 105000,
+      "normalized_merchant": "vonovia",
+      "note": "flat",
+      "overview_category_id": "0a0c92bc-5433-4374-a2bc-7b5522b591fc",
+      "overview_display_name": "Rent",
+      "recurring_template_id": "ea59e894-e6f4-4ea4-8728-93aac1ad8f13",
+      "split_divisor": null,
+      "status": "pending_recurring",
+      "total_discount_minor": 0,
+      "transaction_date": "2026-12-01",
+      "updated_at": "2026-12-14T18:13:53.705151+01:00"
+    }
+  ],
+  "month": "2026-12",
+  "skipped": []
+}

@@ -1,0 +1,14 @@
+{
+  "attachment_ids": [
+    "3fc3b77c-2d14-49a5-adf7-45c2fe624d48"
+  ],
+  "attempts": 1,
+  "completed_at": "2026-12-14T18:13:53.798718+01:00",
+  "created_at": "2026-12-14T18:13:53.795779+01:00",
+  "error_message": "PDF receipts cannot be scanned yet. Please attach photos of the receipt, or enter the bill manually.",
+  "id": "115400a7-fd74-42ed-b422-10337118bbad",
+  "provider": "pending",
+  "result": null,
+  "started_at": "2026-12-14T18:13:53.796401+01:00",
+  "status": "failed"
+}

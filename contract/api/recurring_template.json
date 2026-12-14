@@ -1,0 +1,13 @@
+{
+  "category_id": "0a0c92bc-5433-4374-a2bc-7b5522b591fc",
+  "created_at": "2026-12-14T18:13:53.702052+01:00",
+  "currency_code": "EUR",
+  "day_of_month": 1,
+  "default_amount_minor": 105000,
+  "id": "ea59e894-e6f4-4ea4-8728-93aac1ad8f13",
+  "is_active": true,
+  "merchant_name": "Vonovia",
+  "name": "Rent",
+  "note": "flat",
+  "overview_display_name": "Rent"
+}

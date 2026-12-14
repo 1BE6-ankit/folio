@@ -1,0 +1,46 @@
+# --- Secrets & local env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.key
+service-account*.json
+
+# --- OS / editors ---
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# --- Node / pnpm ---
+node_modules/
+.pnpm-store/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+.vite/
+.turbo/
+
+# --- Expo / React Native ---
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.mobileprovision
+*.keystore
+
+# --- Go ---
+bin/
+tmp/
+*.test
+*.out
+coverage.txt
+go.work.sum.bak
+
+# --- Tilt / k8s local ---
+.tilt-dev/
+tilt_modules/
+*.rendered.yaml

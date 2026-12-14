@@ -1,0 +1,83 @@
+{
+  "base_currency": "EUR",
+  "baseline_average_minor": 106,
+  "baseline_minor": 212,
+  "from": "2026-09",
+  "months": [
+    {
+      "baseline_minor": 0,
+      "month": "2026-09",
+      "total_minor": 0
+    },
+    {
+      "baseline_minor": 212,
+      "month": "2026-10",
+      "total_minor": 3312
+    }
+  ],
+  "to": "2026-10",
+  "total_average_minor": 1656,
+  "total_minor": 3312,
+  "tree": [
+    {
+      "category_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "children": [
+        {
+          "category_id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+          "children": [],
+          "color": "#F59E0B",
+          "name": "Clothes",
+          "own_minor": 2500,
+          "total_minor": 2500
+        },
+        {
+          "category_id": "ae98f2a0-79b6-4d72-ba14-6a2f2670b1fd",
+          "children": [],
+          "color": "#F59E0B",
+          "name": "Laundry",
+          "own_minor": 600,
+          "total_minor": 600
+        }
+      ],
+      "color": "#F59E0B",
+      "name": "Misc",
+      "own_minor": 0,
+      "total_minor": 3100
+    },
+    {
+      "category_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "children": [
+        {
+          "category_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+          "children": [
+            {
+              "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+              "children": [],
+              "color": "#10B981",
+              "name": "Fruits",
+              "own_minor": 131,
+              "total_minor": 131
+            },
+            {
+              "category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+              "children": [],
+              "color": "#10B981",
+              "name": "Vegetables",
+              "own_minor": 81,
+              "total_minor": 81
+            }
+          ],
+          "color": "#10B981",
+          "name": "Food",
+          "own_minor": 0,
+          "total_minor": 212
+        }
+      ],
+      "color": "#10B981",
+      "name": "Essentials",
+      "own_minor": 0,
+      "total_minor": 212
+    }
+  ],
+  "umbrella_ids": []
+}

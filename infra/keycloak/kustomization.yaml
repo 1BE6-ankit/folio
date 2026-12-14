@@ -1,0 +1,13 @@
+# Packages folio-realm.json as the `keycloak-realm` ConfigMap (mounted at
+# /opt/keycloak/data/import). Lives next to the JSON so Kustomize's load
+# restrictor allows the file; overlays reference this directory as a resource.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+configMapGenerator:
+  - name: keycloak-realm
+    files:
+      - folio-realm.json
+    options:
+      labels:
+        app.kubernetes.io/name: keycloak
+        app.kubernetes.io/part-of: folio

@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "validation_failed",
+    "details": {
+      "item_index": 0
+    },
+    "message": "item 0: accounting: discount exceeds the amount it applies to"
+  }
+}

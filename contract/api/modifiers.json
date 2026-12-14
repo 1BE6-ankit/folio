@@ -1,0 +1,36 @@
+{
+  "modifiers": [
+    {
+      "archived": false,
+      "color_hex": "#10B981",
+      "id": "9013fd96-b4e8-412b-bbad-2cc1544650af",
+      "name": "Healthy",
+      "short_code": "+",
+      "sort_order": 0
+    },
+    {
+      "archived": false,
+      "color_hex": "#F59E0B",
+      "id": "af2dc227-c835-4708-b8a9-8d87cfefb896",
+      "name": "Lazy / Convenience",
+      "short_code": "-L",
+      "sort_order": 1
+    },
+    {
+      "archived": false,
+      "color_hex": "#F43F5E",
+      "id": "a1e90a24-2c24-403d-b81f-ce3be702be52",
+      "name": "Treat / Extra",
+      "short_code": "-X",
+      "sort_order": 2
+    },
+    {
+      "archived": false,
+      "color_hex": "#22C55E",
+      "id": "29500d70-91ed-4e34-8748-f2f96d1e929c",
+      "name": "Vegan",
+      "short_code": "-LV",
+      "sort_order": 3
+    }
+  ]
+}

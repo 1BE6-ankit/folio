@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.expo
+**/.vite
+**/coverage
+.git
+.tilt-dev
+.env
+.env.*
+services/
+infra/
+apps/mobile/ios
+apps/mobile/android

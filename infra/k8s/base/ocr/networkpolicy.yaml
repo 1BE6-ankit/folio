@@ -1,0 +1,18 @@
+# folio-ocr is an internal service: only folio-api pods may call it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: folio-ocr-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: folio-ocr
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: folio-api
+      ports:
+        - port: 8090
+          protocol: TCP

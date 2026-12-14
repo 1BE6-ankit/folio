@@ -1,0 +1,54 @@
+# Local k3d overlay — driven by Tilt (`make dev`), which swaps the folio-api /
+# folio-ocr / folio-web images for the hot-reload Dockerfile.dev builds.
+#  - Self-hosts PostgreSQL 16 + MinIO (data component)
+#  - Imports infra/keycloak/folio-realm.json (incl. dev@folio.local)
+#  - OCR calls the macOS host's Ollama at http://host.k3d.internal:11434
+#  - DEV-ONLY secrets below; never reuse them outside a laptop cluster.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: folio
+resources:
+  - ../../base
+  - ../../../keycloak
+  - ingress.yaml
+components:
+  - ../../base/data
+labels:
+  - pairs:
+      folio.app/environment: local
+    includeSelectors: false
+secretGenerator:
+  - name: postgres-secrets
+    literals:
+      - POSTGRES_USER=folio
+      - POSTGRES_PASSWORD=folio-dev-db-pass
+      - POSTGRES_DB=folio
+  - name: minio-secrets
+    literals:
+      - MINIO_ROOT_USER=folio-minio
+      - MINIO_ROOT_PASSWORD=folio-minio-dev-pass
+  - name: folio-api-secrets
+    literals:
+      - DATABASE_URL=postgres://folio:folio-dev-db-pass@postgres:5432/folio?sslmode=disable
+      - S3_ACCESS_KEY=folio-minio
+      - S3_SECRET_KEY=folio-minio-dev-pass
+      - FOLIO_API_ADMIN_CLIENT_SECRET=folio-api-admin-dev-secret
+      - OCR_INTERNAL_TOKEN=folio-ocr-dev-token
+  - name: folio-ocr-secrets
+    literals:
+      - OCR_INTERNAL_TOKEN=folio-ocr-dev-token
+  - name: keycloak-secrets
+    literals:
+      - KC_DB_USERNAME=folio
+      - KC_DB_PASSWORD=folio-dev-db-pass
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin-dev-pass
+      - FOLIO_API_ADMIN_CLIENT_SECRET=folio-api-admin-dev-secret
+      - GOOGLE_CLIENT_ID=replace-me.apps.googleusercontent.com
+      - GOOGLE_CLIENT_SECRET=replace-me
+      - APPLE_CLIENT_ID=replace-me.folio.signin
+      - APPLE_CLIENT_SECRET=replace-me
+patches:
+  - path: patches/api-config.yaml
+  - path: patches/ocr-config.yaml
+  - path: patches/dev-containers.yaml

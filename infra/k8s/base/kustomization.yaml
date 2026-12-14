@@ -1,0 +1,20 @@
+# Folio Kustomize base — cloud-agnostic workloads only.
+#  - Stateful dependencies (PostgreSQL, MinIO) live in the `data/` Component and
+#    are included only by overlays that self-host them (local-k3d). GKE uses
+#    Cloud SQL + GCS instead.
+#  - Secrets are NOT defined here: local-k3d generates dev secrets, gcp-gke
+#    materializes them from Google Secret Manager via ExternalSecrets.
+#  - The `keycloak-realm` ConfigMap is supplied per overlay.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: folio
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: folio
+    includeSelectors: false
+resources:
+  - namespace.yaml
+  - api
+  - ocr
+  - web
+  - keycloak

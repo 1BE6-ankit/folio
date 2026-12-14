@@ -1,0 +1,10 @@
+{
+  "completed_at": "2026-12-14T18:13:53.874125+01:00",
+  "created_at": "2026-12-14T18:13:53.851891+01:00",
+  "download_url": "memory://workspaces/afef9a6e-db99-4e47-b222-bf5bdb4689a3/exports/f055d336-b7b8-42cd-b234-a7d374e6fbcf.zip?expires=2026-12-14T17%3A18%3A53Z\u0026filename=folio-export-2026-12-14.zip",
+  "error_message": null,
+  "expires_at": "2026-12-21T18:13:53.875106+01:00",
+  "id": "f055d336-b7b8-42cd-b234-a7d374e6fbcf",
+  "size_bytes": 10021,
+  "status": "completed"
+}

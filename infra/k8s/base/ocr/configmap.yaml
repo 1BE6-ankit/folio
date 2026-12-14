@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: folio-ocr-config
+  labels:
+    app.kubernetes.io/name: folio-ocr
+data:
+  OCR_PORT: "8090"
+  OCR_LOG_LEVEL: info
+  # ollama | mock | cloud_stub
+  OCR_PROVIDER: mock
+  OLLAMA_BASE_URL: http://host.k3d.internal:11434
+  OLLAMA_MODEL: qwen2.5vl:7b
+  # A 7B vision model on a laptop needs ~2 min per receipt photo.
+  OLLAMA_TIMEOUT: 300s
+  OLLAMA_STRUCTURED: "true"
+  OCR_MAX_CONCURRENCY: "1"

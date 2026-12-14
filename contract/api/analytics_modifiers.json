@@ -1,0 +1,61 @@
+{
+  "base_currency": "EUR",
+  "from": "2026-10",
+  "modifiers": [
+    {
+      "by_category": [
+        {
+          "amount_minor": 2500,
+          "category_id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+          "color": "#F59E0B",
+          "name": "Clothes"
+        }
+      ],
+      "by_umbrella": [
+        {
+          "amount_minor": 2500,
+          "category_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "color": "#F59E0B",
+          "name": "Misc"
+        }
+      ],
+      "color_hex": "#F43F5E",
+      "line_count": 1,
+      "modifier_id": "a1e90a24-2c24-403d-b81f-ce3be702be52",
+      "name": "Treat / Extra",
+      "short_code": "-X",
+      "total_minor": 2500
+    },
+    {
+      "by_category": [],
+      "by_umbrella": [],
+      "color_hex": "#10B981",
+      "line_count": 0,
+      "modifier_id": "9013fd96-b4e8-412b-bbad-2cc1544650af",
+      "name": "Healthy",
+      "short_code": "+",
+      "total_minor": 0
+    },
+    {
+      "by_category": [],
+      "by_umbrella": [],
+      "color_hex": "#F59E0B",
+      "line_count": 0,
+      "modifier_id": "af2dc227-c835-4708-b8a9-8d87cfefb896",
+      "name": "Lazy / Convenience",
+      "short_code": "-L",
+      "total_minor": 0
+    },
+    {
+      "by_category": [],
+      "by_umbrella": [],
+      "color_hex": "#22C55E",
+      "line_count": 0,
+      "modifier_id": "29500d70-91ed-4e34-8748-f2f96d1e929c",
+      "name": "Vegan",
+      "short_code": "-LV",
+      "total_minor": 0
+    }
+  ],
+  "to": "2026-10"
+}

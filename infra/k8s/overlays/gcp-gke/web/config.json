@@ -1,0 +1,6 @@
+{
+  "apiBaseUrl": "https://api.folio.example",
+  "keycloakUrl": "https://auth.folio.example",
+  "realm": "folio",
+  "clientId": "folio-web"
+}

@@ -1,0 +1,56 @@
+# Google Cloud GKE overlay — europe-west3 (Frankfurt), GDPR / EU data residency.
+#  - No self-hosted data plane: Cloud SQL for PostgreSQL 16 (private IP) + GCS.
+#  - GCS access via GKE Workload Identity (no static keys).
+#  - All secrets come from Google Secret Manager through External Secrets
+#    Operator (external-secrets.io); nothing sensitive is committed.
+#  - Replace PROJECT_ID and folio.example with real values before deploying
+#    (see README "Deploying to GKE").
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: folio
+resources:
+  - ../../base
+  - secret-store.yaml
+  - external-secrets.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - pdb.yaml
+labels:
+  - pairs:
+      folio.app/environment: production
+    includeSelectors: false
+configMapGenerator:
+  - name: folio-web-config
+    behavior: replace
+    files:
+      - web/config.json
+  - name: keycloak-realm
+    files:
+      - keycloak/folio-realm.json
+    options:
+      labels:
+        app.kubernetes.io/name: keycloak
+images:
+  - name: folio-api
+    newName: europe-west3-docker.pkg.dev/PROJECT_ID/folio/folio-api
+    newTag: 0.1.0
+  - name: folio-ocr
+    newName: europe-west3-docker.pkg.dev/PROJECT_ID/folio/folio-ocr
+    newTag: 0.1.0
+  - name: folio-web
+    newName: europe-west3-docker.pkg.dev/PROJECT_ID/folio/folio-web
+    newTag: 0.1.0
+replicas:
+  - name: folio-api
+    count: 2
+  - name: folio-ocr
+    count: 2
+  - name: folio-web
+    count: 2
+  - name: keycloak
+    count: 2
+patches:
+  - path: patches/api-config.yaml
+  - path: patches/ocr-config.yaml
+  - path: patches/keycloak.yaml
+  - path: patches/workload-identity.yaml

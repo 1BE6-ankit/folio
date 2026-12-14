@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keycloak-config
+  labels:
+    app.kubernetes.io/name: keycloak
+data:
+  KC_DB: postgres
+  KC_DB_URL_HOST: postgres
+  KC_DB_URL_PORT: "5432"
+  KC_DB_URL_DATABASE: keycloak
+  # Public URL baked into tokens (`iss`) and browser redirects. Pods still reach
+  # Keycloak internally at http://keycloak:8080 thanks to dynamic backchannel.
+  KC_HOSTNAME: http://localhost:8180
+  KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+  KC_HTTP_ENABLED: "true"
+  KC_HEALTH_ENABLED: "true"
+  KC_METRICS_ENABLED: "true"
+  KC_LOG_LEVEL: info
+  # Referenced by ${FOLIO_WEB_URL} placeholders in the production realm.
+  FOLIO_WEB_URL: http://localhost:5173

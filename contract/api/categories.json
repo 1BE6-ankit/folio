@@ -1,0 +1,832 @@
+{
+  "categories": [
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "color_hex": "#6366F1",
+      "depth": 0,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "include_in_baseline": true,
+      "name": "Fixed",
+      "parent_id": null,
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [
+        "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "0a0c92bc-5433-4374-a2bc-7b5522b591fc",
+      "include_in_baseline": true,
+      "name": "Rent",
+      "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [
+        "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "0ff6d347-58f3-46ea-8093-88575136c80f",
+      "include_in_baseline": true,
+      "name": "Phone \u0026 Internet",
+      "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 3
+    },
+    {
+      "ancestor_ids": [
+        "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "72418c19-2b3d-4fee-a677-3c12950ebd2e",
+      "include_in_baseline": true,
+      "name": "Insurance",
+      "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 2
+    },
+    {
+      "ancestor_ids": [
+        "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "85ce1267-b8ca-4498-b08f-0f2e30fb0db0",
+      "include_in_baseline": true,
+      "name": "Utilities",
+      "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [
+        "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "aac8ef96-5cdf-4f56-a6b4-94d7a4461dda",
+      "include_in_baseline": true,
+      "name": "Subscriptions",
+      "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 4
+    },
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "color_hex": "#8B5CF6",
+      "depth": 0,
+      "effective_color": "#8B5CF6",
+      "icon": null,
+      "id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "include_in_baseline": false,
+      "name": "Investments",
+      "parent_id": null,
+      "root_umbrella_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "sort_order": 3
+    },
+    {
+      "ancestor_ids": [
+        "4211a5fe-2935-4080-a508-55df89c857ff"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#8B5CF6",
+      "icon": null,
+      "id": "3674ca52-19e3-40ad-baa9-5562f4f8d416",
+      "include_in_baseline": true,
+      "name": "Electronics",
+      "parent_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "root_umbrella_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [
+        "4211a5fe-2935-4080-a508-55df89c857ff"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#8B5CF6",
+      "icon": null,
+      "id": "547eb3a0-d7ed-4304-858a-2c1a51cae0f1",
+      "include_in_baseline": true,
+      "name": "Savings Plan",
+      "parent_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "root_umbrella_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "color_hex": "#F59E0B",
+      "depth": 0,
+      "effective_color": "#F59E0B",
+      "icon": null,
+      "id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "include_in_baseline": false,
+      "name": "Misc",
+      "parent_id": null,
+      "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "sort_order": 2
+    },
+    {
+      "ancestor_ids": [
+        "4e285a2c-f335-44c4-999e-9884964e4d63"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#F59E0B",
+      "icon": null,
+      "id": "15e1c62c-14bf-45e4-a1fb-deb51e016961",
+      "include_in_baseline": true,
+      "name": "Eating Out",
+      "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [
+        "4e285a2c-f335-44c4-999e-9884964e4d63"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#F59E0B",
+      "icon": null,
+      "id": "42613e91-9aad-4e3f-a599-400a476d62a1",
+      "include_in_baseline": true,
+      "name": "Gifts",
+      "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "sort_order": 2
+    },
+    {
+      "ancestor_ids": [
+        "4e285a2c-f335-44c4-999e-9884964e4d63"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#F59E0B",
+      "icon": null,
+      "id": "ae98f2a0-79b6-4d72-ba14-6a2f2670b1fd",
+      "include_in_baseline": true,
+      "name": "Laundry",
+      "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "sort_order": 3
+    },
+    {
+      "ancestor_ids": [
+        "4e285a2c-f335-44c4-999e-9884964e4d63"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#F59E0B",
+      "icon": null,
+      "id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+      "include_in_baseline": true,
+      "name": "Clothes",
+      "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "color_hex": "#10B981",
+      "depth": 0,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "include_in_baseline": true,
+      "name": "Essentials",
+      "parent_id": null,
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "01f1d935-8c29-48ee-a50f-d4dcd2ddc711",
+      "include_in_baseline": true,
+      "name": "Household",
+      "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "84530f27-22a7-4a78-a518-600d422e12dd",
+      "include_in_baseline": true,
+      "name": "Drugstore",
+      "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 2
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "e9e2e9e7-cd8e-4ecf-b312-5ae28ce6395e",
+      "include_in_baseline": true,
+      "name": "Transport",
+      "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 3
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 1,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "include_in_baseline": true,
+      "name": "Food",
+      "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c",
+        "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 2,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+      "include_in_baseline": true,
+      "name": "Vegetables",
+      "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c",
+        "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 2,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4",
+      "include_in_baseline": true,
+      "name": "Drinks",
+      "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 4
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c",
+        "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 2,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "8ab08fb9-8609-45aa-8bcf-994dace9f91b",
+      "include_in_baseline": true,
+      "name": "Dairy",
+      "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 2
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c",
+        "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 2,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+      "include_in_baseline": true,
+      "name": "Fruits",
+      "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c",
+        "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 2,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "d010821a-f428-4404-8220-0c0eeab7d33b",
+      "include_in_baseline": true,
+      "name": "Bakery",
+      "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 3
+    },
+    {
+      "ancestor_ids": [
+        "6bcf679e-a860-44f4-b98a-15776a62e22c",
+        "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+      ],
+      "archived": false,
+      "color_hex": null,
+      "depth": 2,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "e85f24f4-3a1c-4a92-9663-b992807db3d6",
+      "include_in_baseline": true,
+      "name": "Snacks",
+      "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 5
+    }
+  ],
+  "tree": [
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "children": [
+        {
+          "ancestor_ids": [
+            "6bcf679e-a860-44f4-b98a-15776a62e22c"
+          ],
+          "archived": false,
+          "children": [
+            {
+              "ancestor_ids": [
+                "6bcf679e-a860-44f4-b98a-15776a62e22c",
+                "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+              ],
+              "archived": false,
+              "children": [],
+              "color_hex": null,
+              "depth": 2,
+              "effective_color": "#10B981",
+              "icon": null,
+              "id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+              "include_in_baseline": true,
+              "name": "Fruits",
+              "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+              "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+              "sort_order": 0
+            },
+            {
+              "ancestor_ids": [
+                "6bcf679e-a860-44f4-b98a-15776a62e22c",
+                "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+              ],
+              "archived": false,
+              "children": [],
+              "color_hex": null,
+              "depth": 2,
+              "effective_color": "#10B981",
+              "icon": null,
+              "id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+              "include_in_baseline": true,
+              "name": "Vegetables",
+              "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+              "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+              "sort_order": 1
+            },
+            {
+              "ancestor_ids": [
+                "6bcf679e-a860-44f4-b98a-15776a62e22c",
+                "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+              ],
+              "archived": false,
+              "children": [],
+              "color_hex": null,
+              "depth": 2,
+              "effective_color": "#10B981",
+              "icon": null,
+              "id": "8ab08fb9-8609-45aa-8bcf-994dace9f91b",
+              "include_in_baseline": true,
+              "name": "Dairy",
+              "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+              "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+              "sort_order": 2
+            },
+            {
+              "ancestor_ids": [
+                "6bcf679e-a860-44f4-b98a-15776a62e22c",
+                "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+              ],
+              "archived": false,
+              "children": [],
+              "color_hex": null,
+              "depth": 2,
+              "effective_color": "#10B981",
+              "icon": null,
+              "id": "d010821a-f428-4404-8220-0c0eeab7d33b",
+              "include_in_baseline": true,
+              "name": "Bakery",
+              "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+              "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+              "sort_order": 3
+            },
+            {
+              "ancestor_ids": [
+                "6bcf679e-a860-44f4-b98a-15776a62e22c",
+                "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+              ],
+              "archived": false,
+              "children": [],
+              "color_hex": null,
+              "depth": 2,
+              "effective_color": "#10B981",
+              "icon": null,
+              "id": "5bd91c82-127d-4a7b-903b-3165f4b32cf4",
+              "include_in_baseline": true,
+              "name": "Drinks",
+              "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+              "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+              "sort_order": 4
+            },
+            {
+              "ancestor_ids": [
+                "6bcf679e-a860-44f4-b98a-15776a62e22c",
+                "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef"
+              ],
+              "archived": false,
+              "children": [],
+              "color_hex": null,
+              "depth": 2,
+              "effective_color": "#10B981",
+              "icon": null,
+              "id": "e85f24f4-3a1c-4a92-9663-b992807db3d6",
+              "include_in_baseline": true,
+              "name": "Snacks",
+              "parent_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+              "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+              "sort_order": 5
+            }
+          ],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#10B981",
+          "icon": null,
+          "id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+          "include_in_baseline": true,
+          "name": "Food",
+          "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "sort_order": 0
+        },
+        {
+          "ancestor_ids": [
+            "6bcf679e-a860-44f4-b98a-15776a62e22c"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#10B981",
+          "icon": null,
+          "id": "01f1d935-8c29-48ee-a50f-d4dcd2ddc711",
+          "include_in_baseline": true,
+          "name": "Household",
+          "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "sort_order": 1
+        },
+        {
+          "ancestor_ids": [
+            "6bcf679e-a860-44f4-b98a-15776a62e22c"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#10B981",
+          "icon": null,
+          "id": "84530f27-22a7-4a78-a518-600d422e12dd",
+          "include_in_baseline": true,
+          "name": "Drugstore",
+          "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "sort_order": 2
+        },
+        {
+          "ancestor_ids": [
+            "6bcf679e-a860-44f4-b98a-15776a62e22c"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#10B981",
+          "icon": null,
+          "id": "e9e2e9e7-cd8e-4ecf-b312-5ae28ce6395e",
+          "include_in_baseline": true,
+          "name": "Transport",
+          "parent_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+          "sort_order": 3
+        }
+      ],
+      "color_hex": "#10B981",
+      "depth": 0,
+      "effective_color": "#10B981",
+      "icon": null,
+      "id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "include_in_baseline": true,
+      "name": "Essentials",
+      "parent_id": null,
+      "root_umbrella_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "sort_order": 0
+    },
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "children": [
+        {
+          "ancestor_ids": [
+            "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#6366F1",
+          "icon": null,
+          "id": "0a0c92bc-5433-4374-a2bc-7b5522b591fc",
+          "include_in_baseline": true,
+          "name": "Rent",
+          "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "sort_order": 0
+        },
+        {
+          "ancestor_ids": [
+            "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#6366F1",
+          "icon": null,
+          "id": "85ce1267-b8ca-4498-b08f-0f2e30fb0db0",
+          "include_in_baseline": true,
+          "name": "Utilities",
+          "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "sort_order": 1
+        },
+        {
+          "ancestor_ids": [
+            "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#6366F1",
+          "icon": null,
+          "id": "72418c19-2b3d-4fee-a677-3c12950ebd2e",
+          "include_in_baseline": true,
+          "name": "Insurance",
+          "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "sort_order": 2
+        },
+        {
+          "ancestor_ids": [
+            "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#6366F1",
+          "icon": null,
+          "id": "0ff6d347-58f3-46ea-8093-88575136c80f",
+          "include_in_baseline": true,
+          "name": "Phone \u0026 Internet",
+          "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "sort_order": 3
+        },
+        {
+          "ancestor_ids": [
+            "1526e8ba-91cf-40fa-9440-78fdaf74b1e0"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#6366F1",
+          "icon": null,
+          "id": "aac8ef96-5cdf-4f56-a6b4-94d7a4461dda",
+          "include_in_baseline": true,
+          "name": "Subscriptions",
+          "parent_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+          "sort_order": 4
+        }
+      ],
+      "color_hex": "#6366F1",
+      "depth": 0,
+      "effective_color": "#6366F1",
+      "icon": null,
+      "id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "include_in_baseline": true,
+      "name": "Fixed",
+      "parent_id": null,
+      "root_umbrella_id": "1526e8ba-91cf-40fa-9440-78fdaf74b1e0",
+      "sort_order": 1
+    },
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "children": [
+        {
+          "ancestor_ids": [
+            "4e285a2c-f335-44c4-999e-9884964e4d63"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#F59E0B",
+          "icon": null,
+          "id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+          "include_in_baseline": true,
+          "name": "Clothes",
+          "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "sort_order": 0
+        },
+        {
+          "ancestor_ids": [
+            "4e285a2c-f335-44c4-999e-9884964e4d63"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#F59E0B",
+          "icon": null,
+          "id": "15e1c62c-14bf-45e4-a1fb-deb51e016961",
+          "include_in_baseline": true,
+          "name": "Eating Out",
+          "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "sort_order": 1
+        },
+        {
+          "ancestor_ids": [
+            "4e285a2c-f335-44c4-999e-9884964e4d63"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#F59E0B",
+          "icon": null,
+          "id": "42613e91-9aad-4e3f-a599-400a476d62a1",
+          "include_in_baseline": true,
+          "name": "Gifts",
+          "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "sort_order": 2
+        },
+        {
+          "ancestor_ids": [
+            "4e285a2c-f335-44c4-999e-9884964e4d63"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#F59E0B",
+          "icon": null,
+          "id": "ae98f2a0-79b6-4d72-ba14-6a2f2670b1fd",
+          "include_in_baseline": true,
+          "name": "Laundry",
+          "parent_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+          "sort_order": 3
+        }
+      ],
+      "color_hex": "#F59E0B",
+      "depth": 0,
+      "effective_color": "#F59E0B",
+      "icon": null,
+      "id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "include_in_baseline": false,
+      "name": "Misc",
+      "parent_id": null,
+      "root_umbrella_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "sort_order": 2
+    },
+    {
+      "ancestor_ids": [],
+      "archived": false,
+      "children": [
+        {
+          "ancestor_ids": [
+            "4211a5fe-2935-4080-a508-55df89c857ff"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#8B5CF6",
+          "icon": null,
+          "id": "547eb3a0-d7ed-4304-858a-2c1a51cae0f1",
+          "include_in_baseline": true,
+          "name": "Savings Plan",
+          "parent_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+          "root_umbrella_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+          "sort_order": 0
+        },
+        {
+          "ancestor_ids": [
+            "4211a5fe-2935-4080-a508-55df89c857ff"
+          ],
+          "archived": false,
+          "children": [],
+          "color_hex": null,
+          "depth": 1,
+          "effective_color": "#8B5CF6",
+          "icon": null,
+          "id": "3674ca52-19e3-40ad-baa9-5562f4f8d416",
+          "include_in_baseline": true,
+          "name": "Electronics",
+          "parent_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+          "root_umbrella_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+          "sort_order": 1
+        }
+      ],
+      "color_hex": "#8B5CF6",
+      "depth": 0,
+      "effective_color": "#8B5CF6",
+      "icon": null,
+      "id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "include_in_baseline": false,
+      "name": "Investments",
+      "parent_id": null,
+      "root_umbrella_id": "4211a5fe-2935-4080-a508-55df89c857ff",
+      "sort_order": 3
+    }
+  ]
+}

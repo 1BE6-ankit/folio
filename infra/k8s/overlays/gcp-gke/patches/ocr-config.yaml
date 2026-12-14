@@ -1,0 +1,10 @@
+# No laptop Ollama in the cloud. `cloud_stub` is the extension point for a
+# commercial Vision provider (Gemini / OpenAI / Document AI), or point
+# OCR_PROVIDER=ollama at a GPU-node-pool Ollama service instead.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: folio-ocr-config
+data:
+  OCR_PROVIDER: cloud_stub
+  OCR_LOG_LEVEL: info

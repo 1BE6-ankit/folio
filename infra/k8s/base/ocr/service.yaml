@@ -1,0 +1,14 @@
+# Internal-only: reachable from folio-api, never exposed via Ingress.
+apiVersion: v1
+kind: Service
+metadata:
+  name: folio-ocr
+  labels:
+    app.kubernetes.io/name: folio-ocr
+spec:
+  selector:
+    app.kubernetes.io/name: folio-ocr
+  ports:
+    - name: http
+      port: 8090
+      targetPort: http

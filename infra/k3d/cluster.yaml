@@ -1,0 +1,31 @@
+# Local Folio cluster: `make cluster-up` (k3d cluster create --config infra/k3d/cluster.yaml)
+#
+# - Local registry folio-registry.localhost:5050 (Tilt auto-detects it via the
+#   kube-public/local-registry-hosting ConfigMap k3d publishes).
+# - Traefik ingress published on http://localhost:8088. (Tilt port-forwards own
+#   localhost:8080 for the API, so the ingress uses 8088 to avoid a clash.)
+# - Pods reach the macOS host (Ollama) at http://host.k3d.internal:11434 — k3d
+#   injects that name into CoreDNS automatically.
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: folio
+servers: 1
+agents: 0
+# k3s image: k3d's bundled default (tracks a current Kubernetes minor).
+ports:
+  - port: 8088:80
+    nodeFilters:
+      - loadbalancer
+registries:
+  create:
+    name: folio-registry.localhost
+    host: "0.0.0.0"
+    hostPort: "5050"
+options:
+  k3d:
+    wait: true
+    timeout: "120s"
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true

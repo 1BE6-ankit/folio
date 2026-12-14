@@ -1,0 +1,21 @@
+{
+  "base_currency": "EUR",
+  "category_id": null,
+  "months": [
+    {
+      "avg_unit_price_minor": null,
+      "month": "2026-09",
+      "purchase_count": 0,
+      "quantity": "0",
+      "spend_minor": 0
+    },
+    {
+      "avg_unit_price_minor": 245,
+      "month": "2026-10",
+      "purchase_count": 1,
+      "quantity": "1.5",
+      "spend_minor": 131
+    }
+  ],
+  "normalized_raw_name": "wassermelone"
+}

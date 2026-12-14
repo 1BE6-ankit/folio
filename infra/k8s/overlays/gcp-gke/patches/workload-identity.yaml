@@ -1,0 +1,9 @@
+# Binds the folio-api Kubernetes SA to a Google SA with
+# roles/storage.objectAdmin on the receipts bucket (+ iam.serviceAccountTokenCreator
+# on itself for V4 signed URLs) and roles/cloudsql.client.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: folio-api
+  annotations:
+    iam.gke.io/gcp-service-account: folio-api@PROJECT_ID.iam.gserviceaccount.com

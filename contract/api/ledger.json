@@ -1,0 +1,211 @@
+{
+  "accumulators": [
+    {
+      "category_id": "ae98f2a0-79b6-4d72-ba14-6a2f2670b1fd",
+      "count": 2,
+      "entries": [
+        {
+          "amount_minor": 300,
+          "bill_id": "09abcd33-6ad8-4952-9ff4-cb86b5333b3e",
+          "bill_number": 3,
+          "is_reconciled": false,
+          "item_count": 0,
+          "item_id": null,
+          "kind": "bill",
+          "label": "Laundry",
+          "merchant_name": "Laundry",
+          "note": null,
+          "transaction_date": "2026-10-02"
+        },
+        {
+          "amount_minor": 300,
+          "bill_id": "8baac8c0-a8b1-48a5-bd75-bdf7fd6035ff",
+          "bill_number": 4,
+          "is_reconciled": false,
+          "item_count": 0,
+          "item_id": null,
+          "kind": "bill",
+          "label": "Laundry",
+          "merchant_name": "Laundry",
+          "note": null,
+          "transaction_date": "2026-10-09"
+        }
+      ],
+      "merchant_name": "Laundry",
+      "normalized_merchant": "laundry",
+      "total_minor": 600
+    }
+  ],
+  "base_currency": "EUR",
+  "delta": {
+    "baseline_minor": 212,
+    "month": "2026-10",
+    "total_minor": 3312
+  },
+  "month": "2026-10",
+  "pending_recurring": [],
+  "previous": {
+    "baseline_minor": 0,
+    "month": "2026-09",
+    "total_minor": 0
+  },
+  "totals": {
+    "baseline_minor": 212,
+    "bill_count": 4,
+    "discounts_saved_minor": 74,
+    "reconciled_count": 0,
+    "total_minor": 3312
+  },
+  "umbrella_ids": [],
+  "umbrellas": [
+    {
+      "category_id": "6bcf679e-a860-44f4-b98a-15776a62e22c",
+      "children": [
+        {
+          "category_id": "f8eaed2a-6d0d-408e-a90c-6c3a4a40d0ef",
+          "children": [
+            {
+              "category_id": "a854dab4-5dad-4b11-b62c-b3a2058ca8ec",
+              "children": [],
+              "color": "#10B981",
+              "depth": 2,
+              "entries": [
+                {
+                  "amount_minor": 131,
+                  "bill_id": "24ad8559-cda7-4685-b748-45656b331795",
+                  "bill_number": 2,
+                  "is_reconciled": false,
+                  "item_count": 2,
+                  "item_id": "018c7b06-2f5e-44fe-bc6d-a832b43a4ca7",
+                  "kind": "item",
+                  "label": "Wassermelone",
+                  "merchant_name": "Penny",
+                  "note": null,
+                  "transaction_date": "2026-10-03"
+                }
+              ],
+              "include_in_baseline": true,
+              "name": "Fruits",
+              "own_minor": 131,
+              "total_minor": 131
+            },
+            {
+              "category_id": "179a6d32-cd03-4509-b4e9-89739c5d7010",
+              "children": [],
+              "color": "#10B981",
+              "depth": 2,
+              "entries": [
+                {
+                  "amount_minor": 81,
+                  "bill_id": "24ad8559-cda7-4685-b748-45656b331795",
+                  "bill_number": 2,
+                  "is_reconciled": false,
+                  "item_count": 2,
+                  "item_id": "1a09e3df-d182-4303-919c-3eb9d3e20996",
+                  "kind": "item",
+                  "label": "Bio Blattspinat",
+                  "merchant_name": "Penny",
+                  "note": null,
+                  "transaction_date": "2026-10-03"
+                }
+              ],
+              "include_in_baseline": true,
+              "name": "Vegetables",
+              "own_minor": 81,
+              "total_minor": 81
+            }
+          ],
+          "color": "#10B981",
+          "depth": 1,
+          "entries": [],
+          "include_in_baseline": true,
+          "name": "Food",
+          "own_minor": 0,
+          "total_minor": 212
+        }
+      ],
+      "color": "#10B981",
+      "depth": 0,
+      "entries": [],
+      "include_in_baseline": true,
+      "name": "Essentials",
+      "own_minor": 0,
+      "total_minor": 212
+    },
+    {
+      "category_id": "4e285a2c-f335-44c4-999e-9884964e4d63",
+      "children": [
+        {
+          "category_id": "ede5bd93-ae0c-45c4-9cf3-cb7aa71c46a0",
+          "children": [],
+          "color": "#F59E0B",
+          "depth": 1,
+          "entries": [
+            {
+              "amount_minor": 2500,
+              "bill_id": "95a071d8-5f80-42af-83c3-f7d394a2727f",
+              "bill_number": 1,
+              "is_reconciled": false,
+              "item_count": 1,
+              "item_id": null,
+              "kind": "overview",
+              "label": "TK-Maxx Clothes",
+              "merchant_name": "TK Maxx",
+              "note": "with Alex",
+              "transaction_date": "2026-10-05"
+            }
+          ],
+          "include_in_baseline": false,
+          "name": "Clothes",
+          "own_minor": 2500,
+          "total_minor": 2500
+        },
+        {
+          "category_id": "ae98f2a0-79b6-4d72-ba14-6a2f2670b1fd",
+          "children": [],
+          "color": "#F59E0B",
+          "depth": 1,
+          "entries": [
+            {
+              "amount_minor": 300,
+              "bill_id": "09abcd33-6ad8-4952-9ff4-cb86b5333b3e",
+              "bill_number": 3,
+              "is_reconciled": false,
+              "item_count": 0,
+              "item_id": null,
+              "kind": "bill",
+              "label": "Laundry",
+              "merchant_name": "Laundry",
+              "note": null,
+              "transaction_date": "2026-10-02"
+            },
+            {
+              "amount_minor": 300,
+              "bill_id": "8baac8c0-a8b1-48a5-bd75-bdf7fd6035ff",
+              "bill_number": 4,
+              "is_reconciled": false,
+              "item_count": 0,
+              "item_id": null,
+              "kind": "bill",
+              "label": "Laundry",
+              "merchant_name": "Laundry",
+              "note": null,
+              "transaction_date": "2026-10-09"
+            }
+          ],
+          "include_in_baseline": false,
+          "name": "Laundry",
+          "own_minor": 600,
+          "total_minor": 600
+        }
+      ],
+      "color": "#F59E0B",
+      "depth": 0,
+      "entries": [],
+      "include_in_baseline": false,
+      "name": "Misc",
+      "own_minor": 0,
+      "total_minor": 3100
+    }
+  ]
+}

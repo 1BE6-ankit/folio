@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: folio-api-config
+  labels:
+    app.kubernetes.io/name: folio-api
+data:
+  API_PORT: "8080"
+  API_LOG_LEVEL: info
+  KEYCLOAK_REALM: folio
+  # Public issuer (matches `iss` in browser/device tokens) vs. internal JWKS URL.
+  KEYCLOAK_ISSUER_URL: http://localhost:8180/realms/folio
+  KEYCLOAK_JWKS_URL: http://keycloak:8080/realms/folio/protocol/openid-connect/certs
+  KEYCLOAK_AUDIENCE: folio-api
+  KEYCLOAK_ADMIN_BASE_URL: http://keycloak:8080
+  FOLIO_API_ADMIN_CLIENT_ID: folio-api-admin
+  STORAGE_PROVIDER: s3
+  S3_ENDPOINT: http://minio:9000
+  S3_PUBLIC_ENDPOINT: http://localhost:9000
+  S3_REGION: us-east-1
+  S3_BUCKET: folio-receipts
+  S3_USE_PATH_STYLE: "true"
+  SIGNED_URL_TTL: 5m
+  OCR_SERVICE_URL: http://folio-ocr:8090
+  # Must exceed the OCR service's OLLAMA_TIMEOUT (300s).
+  OCR_CLIENT_TIMEOUT: 330s
+  SCAN_WORKERS: "1"
+  FX_PROVIDER_URL: https://api.frankfurter.dev/v1
+  MIGRATE_ON_START: "true"
+  STORAGE_ENSURE_BUCKET: "false"
+  MEDIA_FORMAT: webp
+  EXPORT_TTL: 168h
+  RECURRING_FUTURE_MONTHS: "1"
+  CORS_ALLOWED_ORIGINS: http://localhost:5173,http://localhost:8088,http://localhost:8081
+  UPLOAD_MAX_BYTES: "26214400"
+  IMAGE_MAX_EDGE_PX: "1600"
+  IMAGE_QUALITY: "78"

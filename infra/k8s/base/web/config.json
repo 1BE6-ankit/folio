@@ -1,0 +1,6 @@
+{
+  "apiBaseUrl": "",
+  "keycloakUrl": "http://localhost:8180",
+  "realm": "folio",
+  "clientId": "folio-web"
+}

@@ -1,0 +1,57 @@
+/* Generated from @folio/shared/tokens by `pnpm --filter @folio/web tokens`. Do not edit. */
+
+:root,
+[data-theme="dark"] {
+  --folio-bg: #000000;
+  --folio-card: #0F1115;
+  --folio-surface: #171A21;
+  --folio-hairline: rgba(255,255,255,0.08);
+  --folio-text: #FAFAFA;
+  --folio-text-secondary: #8E95A2;
+  --folio-text-tertiary: #5B616C;
+  --folio-accent: #FAFAFA;
+  --folio-positive: #10B981;
+  --folio-negative: #F43F5E;
+  --folio-warning: #F59E0B;
+  --folio-overlay: rgba(0,0,0,0.72);
+  --folio-font-sans: Inter, 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --folio-font-mono: 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  --folio-tracking-hero: -0.025em;
+  --folio-radius-md: 10px;
+  --folio-radius-lg: 14px;
+  --folio-rail-width: 3px;
+  --folio-umbrella-emerald: #10B981;
+  --folio-umbrella-indigo: #6366F1;
+  --folio-umbrella-amber: #F59E0B;
+  --folio-umbrella-violet: #8B5CF6;
+  --folio-umbrella-sky: #0EA5E9;
+  --folio-umbrella-rose: #F43F5E;
+}
+
+[data-theme="light"] {
+  --folio-bg: #FFFFFF;
+  --folio-card: #F7F8FA;
+  --folio-surface: #EFEFF3;
+  --folio-hairline: rgba(0,0,0,0.07);
+  --folio-text: #0A0B0E;
+  --folio-text-secondary: #646B78;
+  --folio-text-tertiary: #9AA0AA;
+  --folio-accent: #0A0B0E;
+  --folio-positive: #059669;
+  --folio-negative: #E11D48;
+  --folio-warning: #D97706;
+  --folio-overlay: rgba(10,11,14,0.40);
+  --folio-font-sans: Inter, 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --folio-font-mono: 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  --folio-tracking-hero: -0.025em;
+  --folio-radius-md: 10px;
+  --folio-radius-lg: 14px;
+  --folio-rail-width: 3px;
+  --folio-umbrella-emerald: #10B981;
+  --folio-umbrella-indigo: #6366F1;
+  --folio-umbrella-amber: #F59E0B;
+  --folio-umbrella-violet: #8B5CF6;
+  --folio-umbrella-sky: #0EA5E9;
+  --folio-umbrella-rose: #F43F5E;
+}
+
