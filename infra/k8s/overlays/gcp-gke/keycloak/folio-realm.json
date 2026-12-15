@@ -184,7 +184,7 @@
       "displayName": "Apple",
       "providerId": "oidc",
       "enabled": false,
-      "trustEmail": true,
+      "trustEmail": false,
       "storeToken": false,
       "addReadTokenRoleOnCreate": false,
       "firstBrokerLoginFlowAlias": "first broker login",

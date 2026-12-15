@@ -1,0 +1,25 @@
+# Container-native load balancing (NEGs: the LB targets pod IPs directly) and
+# the per-backend BackendConfig from backendconfig.yaml.
+apiVersion: v1
+kind: Service
+metadata:
+  name: folio-api
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+    cloud.google.com/backend-config: '{"default": "folio-api"}'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: folio-web
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+    cloud.google.com/backend-config: '{"default": "folio-web"}'
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak
+  annotations:
+    cloud.google.com/neg: '{"ingress": true}'
+    cloud.google.com/backend-config: '{"default": "keycloak"}'

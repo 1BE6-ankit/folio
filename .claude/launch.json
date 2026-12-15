@@ -37,6 +37,16 @@
         "--localhost"
       ],
       "port": 8081
+    },
+    {
+      "name": "folio-tilt",
+      "runtimeExecutable": "tilt",
+      "runtimeArgs": [
+        "up",
+        "--stream=true",
+        "--port=10350"
+      ],
+      "port": 10350
     }
   ]
 }

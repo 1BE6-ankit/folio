@@ -19,11 +19,18 @@ update_settings(k8s_upsert_timeout_secs=180)
 # k3d publishes its registry via the kube-public/local-registry-hosting
 # ConfigMap, so Tilt pushes to folio-registry.localhost:5050 automatically.
 
-objects = kustomize('infra/k8s/overlays/local-k3d')
+objects = decode_yaml_stream(kustomize('infra/k8s/overlays/local-k3d'))
 ocr_provider = cfg.get('ocr-provider', '')
-if ocr_provider:
-    objects = blob(str(objects).replace('OCR_PROVIDER: ollama', 'OCR_PROVIDER: ' + ocr_provider))
-k8s_yaml(objects)
+for o in objects:
+    name = o['metadata']['name']
+    if ocr_provider and o['kind'] == 'ConfigMap' and name == 'folio-ocr-config':
+        o['data']['OCR_PROVIDER'] = ocr_provider
+    if o['kind'] == 'Deployment' and name == 'folio-ocr':
+        # Pods read envFrom only at start: stamping the provider on the pod
+        # template makes `tilt args -- --ocr-provider=...` roll the Deployment.
+        meta = o['spec']['template']['metadata']
+        meta['annotations'] = dict(meta.get('annotations') or {}, **{'folio.dev/ocr-provider': ocr_provider or 'overlay-default'})
+k8s_yaml(encode_yaml_stream(objects))
 
 # ---------------------------------------------------------------- Go services
 # Sources are synced into the container; Air rebuilds & restarts in ~1s.

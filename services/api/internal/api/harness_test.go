@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/folio/folio/services/api/internal/api"
 	"github.com/folio/folio/services/api/internal/auth"
@@ -69,6 +70,7 @@ type harness struct {
 	idp    *fakeIdP
 	issuer *authtest.IssuerServer
 	now    time.Time
+	reg    *prometheus.Registry
 }
 
 // harnessOpts tunes the scan pipeline for a test.
@@ -105,7 +107,8 @@ func newHarnessWith(t *testing.T, o harnessOpts) *harness {
 		h.svc.StartScanWorkers(ctx, 1)
 	}
 	verifier := auth.NewOIDCVerifier(context.Background(), authtest.Issuer, is.JWKSURL, authtest.Audience)
-	h.srv = httptest.NewUnstartedServer(api.NewRouter(api.Options{Service: h.svc, Verifier: verifier, Logger: log,
+	h.reg = prometheus.NewRegistry()
+	h.srv = httptest.NewUnstartedServer(api.NewRouter(api.Options{Service: h.svc, Verifier: verifier, Logger: log, Registry: h.reg,
 		AllowedOrigins: []string{"http://localhost:5173"}, Ready: func(ctx context.Context) error { return pool.Ping(ctx) }}))
 	h.srv.Config.WriteTimeout = o.writeTimeout
 	h.srv.Start()

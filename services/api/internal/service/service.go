@@ -41,6 +41,7 @@ type Config struct {
 	ScanPollEvery    time.Duration // worker poll interval (default 2s)
 	SSEPollEvery     time.Duration // SSE job re-read interval (default 1s)
 	SSEHeartbeat     time.Duration // SSE keep-alive comment interval (default 15s)
+	ScanRetention    time.Duration // finished scan jobs (raw OCR output) are deleted after this (default 30 days)
 }
 
 // Service is the application core.
@@ -96,6 +97,9 @@ func New(pool *pgxpool.Pool, store storage.Provider, mp *media.Processor, fxp fx
 	}
 	if cfg.SSEHeartbeat <= 0 {
 		cfg.SSEHeartbeat = 15 * time.Second
+	}
+	if cfg.ScanRetention <= 0 {
+		cfg.ScanRetention = 30 * 24 * time.Hour
 	}
 	if log == nil {
 		log = slog.Default()

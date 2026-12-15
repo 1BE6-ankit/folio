@@ -245,6 +245,40 @@ func (q *Queries) FailExportJob(ctx context.Context, arg FailExportJobParams) er
 	return err
 }
 
+const failStaleExportJobs = `-- name: FailStaleExportJobs :many
+UPDATE data_export_jobs
+SET status = 'failed', error_message = 'export was interrupted; please request a new one', completed_at = now()
+WHERE status IN ('pending', 'processing') AND created_at < $1::timestamptz
+RETURNING workspace_id, id
+`
+
+type FailStaleExportJobsRow struct {
+	WorkspaceID uuid.UUID `json:"workspace_id"`
+	ID          uuid.UUID `json:"id"`
+}
+
+// Exports are built in-process; a job still pending/processing long after the
+// build timeout was orphaned by a restart. Fail it so the user can retry.
+func (q *Queries) FailStaleExportJobs(ctx context.Context, staleBefore time.Time) ([]FailStaleExportJobsRow, error) {
+	rows, err := q.db.Query(ctx, failStaleExportJobs, staleBefore)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []FailStaleExportJobsRow{}
+	for rows.Next() {
+		var i FailStaleExportJobsRow
+		if err := rows.Scan(&i.WorkspaceID, &i.ID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const getExportJob = `-- name: GetExportJob :one
 SELECT id, workspace_id, requested_by, status, object_key, size_bytes, error_message, expires_at, created_at, completed_at FROM data_export_jobs WHERE workspace_id = $1 AND id = $2
 `

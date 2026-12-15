@@ -77,7 +77,8 @@ func run() error {
 	svc := service.New(pool, store,
 		media.New(media.Config{MaxEdge: cfg.ImageMaxEdge, Quality: cfg.ImageQuality, Format: cfg.MediaFormat, MaxBytes: cfg.UploadMaxBytes}),
 		fx.NewCached(&fx.Frankfurter{BaseURL: cfg.FXProviderURL}), idp, logger,
-		service.Config{SignedURLTTL: cfg.SignedURLTTL, ExportTTL: cfg.ExportTTL, RecurringFutureMonths: cfg.RecurringFutureMonths})
+		service.Config{SignedURLTTL: cfg.SignedURLTTL, ExportTTL: cfg.ExportTTL, RecurringFutureMonths: cfg.RecurringFutureMonths,
+			ScanRetention: cfg.ScanRetention})
 	// Workers stop on SIGTERM or when run returns for any other reason;
 	// Close then waits for them and for in-flight exports.
 	workerCtx, stopWorkers := context.WithCancel(ctx)
@@ -107,6 +108,17 @@ func run() error {
 	}
 
 	go janitor(ctx, svc, cfg, logger)
+
+	if cfg.MetricsPort > 0 {
+		metricsSrv := &http.Server{Addr: fmt.Sprintf(":%d", cfg.MetricsPort), Handler: api.MetricsHandler(reg), ReadHeaderTimeout: 10 * time.Second}
+		go func() {
+			logger.Info("folio-api metrics listening (internal)", "addr", metricsSrv.Addr)
+			if err := metricsSrv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+				logger.Error("metrics listener failed", "err", err)
+			}
+		}()
+		defer metricsSrv.Close()
+	}
 
 	errCh := make(chan error, 1)
 	go func() {

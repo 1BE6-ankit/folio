@@ -1,0 +1,57 @@
+# Per-backend settings for the GKE external Application Load Balancer.
+#
+# Without these, GKE (a) gives every backend a 30s response timeout, which
+# cuts off the scan progress stream (SSE, open for minutes), and (b) infers a
+# health check from the readinessProbe only when the probe uses the serving
+# port; Keycloak's probes use its management port, so the LB would probe `/`
+# on 8080, get a redirect, and mark every Keycloak pod unhealthy.
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: folio-api
+spec:
+  # SSE: /scans/{sid}/events streams heartbeats every 15s for up to an hour.
+  timeoutSec: 3600
+  connectionDraining:
+    drainingTimeoutSec: 30
+  healthCheck:
+    type: HTTP
+    requestPath: /readyz
+    port: 8080
+    checkIntervalSec: 10
+    healthyThreshold: 1
+    unhealthyThreshold: 3
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: folio-web
+spec:
+  timeoutSec: 30
+  connectionDraining:
+    drainingTimeoutSec: 30
+  healthCheck:
+    type: HTTP
+    requestPath: /healthz
+    port: 8080
+    checkIntervalSec: 10
+    healthyThreshold: 1
+    unhealthyThreshold: 3
+---
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: keycloak
+spec:
+  timeoutSec: 60
+  connectionDraining:
+    drainingTimeoutSec: 30
+  healthCheck:
+    # Container-native (NEG) backends may health-check a port other than the
+    # serving one: Keycloak's management interface.
+    type: HTTP
+    requestPath: /health/ready
+    port: 9000
+    checkIntervalSec: 10
+    healthyThreshold: 1
+    unhealthyThreshold: 3

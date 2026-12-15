@@ -21,16 +21,22 @@ done < "$ENV_FILE"
 API=http://localhost:8080
 KC=http://localhost:8180
 
-for port in 8080 8090; do
-  if lsof -nP -iTCP:$port -sTCP:LISTEN >/dev/null 2>&1; then echo "port $port is busy; stop whatever listens there first" >&2; exit 1; fi
-done
-(cd "$ROOT/services/api" && go build -o "$S/folio-api" ./cmd/api)
-(cd "$ROOT/services/ocr" && go build -o "$S/folio-ocr" ./cmd/ocr)
-OCR_PROVIDER="${SMOKE_OCR_PROVIDER:-mock}" "$S/folio-ocr" > "$S/ocr.log" 2>&1 &
-OCRPID=$!
-"$S/folio-api" > "$S/api.log" 2>&1 &
-APIPID=$!
-trap 'kill $APIPID $OCRPID 2>/dev/null || true' EXIT
+if [ "${SMOKE_USE_RUNNING:-0}" = 1 ]; then
+  # Test services that are already running on :8080/:8090 (e.g. the production
+  # images under `make smoke-images`, or the k3d cluster's port-forwards).
+  echo "using the running folio-api / folio-ocr"
+else
+  for port in 8080 8090; do
+    if lsof -nP -iTCP:$port -sTCP:LISTEN >/dev/null 2>&1; then echo "port $port is busy; stop whatever listens there first" >&2; exit 1; fi
+  done
+  (cd "$ROOT/services/api" && go build -o "$S/folio-api" ./cmd/api)
+  (cd "$ROOT/services/ocr" && go build -o "$S/folio-ocr" ./cmd/ocr)
+  OCR_PROVIDER="${SMOKE_OCR_PROVIDER:-mock}" "$S/folio-ocr" > "$S/ocr.log" 2>&1 &
+  OCRPID=$!
+  METRICS_PORT=0 "$S/folio-api" > "$S/api.log" 2>&1 &
+  APIPID=$!
+  trap 'kill $APIPID $OCRPID 2>/dev/null || true' EXIT
+fi
 for i in $(seq 1 30); do curl -sf http://localhost:8090/readyz >/dev/null && break; sleep 0.5; done
 echo "ocr ready: $(curl -s http://localhost:8090/statusz | jq -c '{provider, backend}')"
 for i in $(seq 1 30); do curl -sf $API/readyz >/dev/null && break; sleep 0.5; done
@@ -101,4 +107,4 @@ curl -sf -H "Authorization: Bearer $T2" $API/api/v1/me >/dev/null
 echo "erase: $(curl -s -H "Authorization: Bearer $T2" -X DELETE $API/api/v1/me)"
 echo "keycloak user after erase: HTTP $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $ADMIN" $KC/admin/realms/folio/users/$SUB2)"
 echo "me after erase: HTTP $(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $T2" $API/api/v1/me)"
-echo "api errors logged: $(/usr/bin/grep -c '"level":"ERROR"' "$S/api.log" || true)"
+if [ -f "$S/api.log" ]; then echo "api errors logged: $(/usr/bin/grep -c '"level":"ERROR"' "$S/api.log" || true)"; fi

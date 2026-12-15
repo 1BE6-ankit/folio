@@ -7,12 +7,16 @@ import (
 	"encoding/csv"
 	"image"
 	"io"
+	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/google/uuid"
 
+	"github.com/folio/folio/services/api/internal/db/gen"
 	"github.com/folio/folio/services/api/internal/media/mediatest"
+	"github.com/folio/folio/services/api/internal/storage"
 
 	_ "golang.org/x/image/webp"
 )
@@ -361,4 +365,140 @@ func TestFXEndpoint(t *testing.T) {
 	if r := u.req("GET", "/api/v1/fx/rate?from=USD&date=2999-01-01", nil); r.status != 422 {
 		t.Fatalf("future date: %d", r.status)
 	}
+}
+
+// TestJanitor_FailsStaleExportsAndPurgesFinishedScans covers the two GDPR
+// retention duties the Janitor owns besides expiring finished exports:
+//   - exports orphaned by a restart (built in-process) are failed and any
+//     partial archive is deleted, while fresh in-flight exports are left alone;
+//   - finished scan jobs (raw OCR output) are deleted after ScanRetention,
+//     while recent and still-running scans are kept.
+func TestJanitor_FailsStaleExportsAndPurgesFinishedScans(t *testing.T) {
+	h := newHarnessWith(t, harnessOpts{noWorkers: true})
+	u := h.newUser("janitor")
+	ctx := context.Background()
+	exec := func(sql string, args ...any) {
+		t.Helper()
+		if _, err := h.svc.Pool.Exec(ctx, sql, args...); err != nil {
+			t.Fatalf("%s: %v", sql, err)
+		}
+	}
+
+	stale, err := h.svc.Q.CreateExportJob(ctx, gen.CreateExportJobParams{WorkspaceID: u.ws})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fresh, err := h.svc.Q.CreateExportJob(ctx, gen.CreateExportJobParams{WorkspaceID: u.ws})
+	if err != nil {
+		t.Fatal(err)
+	}
+	exec(`UPDATE data_export_jobs SET status = 'processing', created_at = now() - interval '2 hours' WHERE id = $1`, stale.ID)
+	partial := storage.ExportKey(u.ws, stale.ID)
+	if err := h.store.Put(ctx, partial, strings.NewReader("PK partial"), -1, "application/zip"); err != nil {
+		t.Fatal(err)
+	}
+
+	scan := func(status string, completedAgo string) uuid.UUID {
+		t.Helper()
+		var id uuid.UUID
+		completed := "NULL"
+		if completedAgo != "" {
+			completed = "now() - interval '" + completedAgo + "'"
+		}
+		raw := "NULL"
+		if status == "completed" {
+			raw = `'{"merchant":"x"}'`
+		}
+		err := h.svc.Pool.QueryRow(ctx, `INSERT INTO ocr_scan_jobs (workspace_id, attachment_ids, provider_used, status, raw_result_json, completed_at)
+			VALUES ($1, ARRAY[gen_random_uuid()], 'mock', $2, `+raw+`, `+completed+`) RETURNING id`, u.ws, status).Scan(&id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	oldDone, oldFailed := scan("completed", "31 days"), scan("failed", "40 days")
+	recentDone, running := scan("completed", "1 day"), scan("pending", "")
+
+	if err := h.svc.Janitor(ctx, 24*time.Hour); err != nil {
+		t.Fatalf("janitor: %v", err)
+	}
+
+	var got struct {
+		Status       string  `json:"status"`
+		ErrorMessage *string `json:"error_message"`
+	}
+	u.mustJSON("GET", u.w("/exports/%s", stale.ID), nil, 200, &got)
+	if got.Status != "failed" || got.ErrorMessage == nil {
+		t.Fatalf("stale export: %+v, want failed with a message", got)
+	}
+	if _, ok := h.store.Object(partial); ok {
+		t.Fatal("partial archive of the stale export was not deleted")
+	}
+	u.mustJSON("GET", u.w("/exports/%s", fresh.ID), nil, 200, &got)
+	if got.Status != "pending" {
+		t.Fatalf("fresh export: status %q, want pending (not yet stale)", got.Status)
+	}
+
+	for id, want := range map[uuid.UUID]bool{oldDone: false, oldFailed: false, recentDone: true, running: true} {
+		var n int
+		if err := h.svc.Pool.QueryRow(ctx, "SELECT count(*) FROM ocr_scan_jobs WHERE id = $1", id).Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		if (n == 1) != want {
+			t.Errorf("scan %s: present=%v, want %v", id, n == 1, want)
+		}
+	}
+}
+
+// TestSignedURLsCarryTheConfiguredTTL: every signed URL the API hands out
+// (receipt image, GDPR export download) is short-lived: SIGNED_URL_TTL (5m in
+// the harness), stated in the response and baked into the URL itself. The S3
+// provider's real-expiry behaviour is covered in storage/s3_test.go, GCS's in
+// storage/gcs_internal_test.go.
+func TestSignedURLsCarryTheConfiguredTTL(t *testing.T) {
+	h := newHarness(t)
+	u := h.newUser("ttl")
+	const ttl = 5 * time.Minute
+	within := func(what string, got time.Time) {
+		t.Helper()
+		if d := time.Until(got); d < ttl-30*time.Second || d > ttl+5*time.Second {
+			t.Errorf("%s expires in %v, want ~%v", what, d.Round(time.Second), ttl)
+		}
+	}
+	urlExpiry := func(raw string) time.Time {
+		t.Helper()
+		p, err := url.Parse(raw)
+		if err != nil {
+			t.Fatal(err)
+		}
+		e, err := time.Parse(time.RFC3339, p.Query().Get("expires"))
+		if err != nil {
+			t.Fatalf("no expiry in signed URL %q: %v", raw, err)
+		}
+		return e
+	}
+
+	var att struct {
+		Attachments []struct{ ID uuid.UUID } `json:"attachments"`
+	}
+	u.upload(map[string][]byte{"r.png": pngBytes(t)}, nil).json(t, &att)
+	var signed struct {
+		URL       string    `json:"url"`
+		ExpiresAt time.Time `json:"expires_at"`
+	}
+	u.mustJSON("GET", u.w("/attachments/%s/url", att.Attachments[0].ID), nil, 200, &signed)
+	within("attachment expires_at", signed.ExpiresAt)
+	within("attachment URL", urlExpiry(signed.URL))
+
+	var job struct {
+		ID          uuid.UUID `json:"id"`
+		DownloadURL *string   `json:"download_url"`
+	}
+	u.mustJSON("POST", u.w("/exports"), nil, 202, &job)
+	h.svc.WaitBackground()
+	u.mustJSON("GET", u.w("/exports/%s", job.ID), nil, 200, &job)
+	if job.DownloadURL == nil {
+		t.Fatal("export has no download URL")
+	}
+	within("export download URL", urlExpiry(*job.DownloadURL))
 }

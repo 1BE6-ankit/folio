@@ -3,7 +3,7 @@ root = "."
 tmp_dir = "/tmp/air"
 
 [build]
-  cmd = "go build -o /tmp/air/ocr ./cmd/ocr"
+  cmd = "go build -tags nodynamic -o /tmp/air/ocr ./cmd/ocr"
   entrypoint = ["/tmp/air/ocr"]
   include_ext = ["go", "sql", "yaml"]
   exclude_dir = ["tmp", "bin", "vendor"]

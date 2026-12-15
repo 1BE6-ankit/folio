@@ -71,7 +71,7 @@ cluster-down: ## Delete the k3d cluster and its registry
 	k3d cluster delete $(CLUSTER_NAME)
 
 ##@ Standalone dependencies (Docker Compose)
-.PHONY: up-deps down-deps logs-deps purge-deps smoke smoke-ocr-real demo-data
+.PHONY: up-deps down-deps logs-deps purge-deps smoke smoke-ocr-real smoke-images demo-data
 up-deps: ## Start only PostgreSQL, MinIO and Keycloak for native dev
 	$(COMPOSE) up -d --wait postgres minio keycloak
 	$(COMPOSE) up minio-bootstrap
@@ -91,6 +91,9 @@ smoke: ## End-to-end: Keycloak PKCE login -> API -> Postgres/MinIO -> OCR (mock)
 
 demo-data: ## Seed a realistic demo month for dev@folio.local (needs up-deps + run-api)
 	scripts/demo-data.sh
+
+smoke-images: ## Smoke the PRODUCTION images (read-only rootfs, no capabilities, non-root) against up-deps
+	scripts/smoke-images.sh
 
 smoke-ocr-real: ## Like smoke, but scans with the Mac's Ollama (needs a vision model: ollama pull qwen2.5vl:7b)
 	SMOKE_OCR_PROVIDER=ollama scripts/e2e-smoke.sh
@@ -188,8 +191,13 @@ vet: ## go vet every Go module
 lint-go: vet ## gofmt check + go vet
 	@out=$$(gofmt -l $(GO_MODULES)); if [ -n "$$out" ]; then echo "gofmt needed:"; echo "$$out"; exit 1; fi
 
-build-go: ## Build all Go binaries through go.work
+build-go: ## Build all Go binaries (workspace + module mode, exactly as the Dockerfiles build)
 	go build ./services/api/... ./services/ocr/...
+	@for svc in api ocr; do \
+	  (cd services/$$svc && GOWORK=off go mod tidy -diff >/dev/null) || { echo "services/$$svc: go.mod/go.sum not tidy in module mode (run: cd services/$$svc && GOWORK=off go mod tidy)"; exit 1; }; \
+	  (cd services/$$svc && GOWORK=off go build ./...) || exit 1; \
+	done
+	@echo "ok module-mode builds"
 
 typecheck: ## Typecheck every TS workspace package
 	pnpm -r --if-present typecheck
@@ -217,6 +225,7 @@ k8s-validate: realm-validate ## Render both Kustomize overlays and assert invari
 	  echo "gcp-gke must not self-host postgres/minio"; exit 1; fi
 	@if kubectl kustomize $(OVERLAY_GKE) | grep -qE '^kind: Secret$$'; then \
 	  echo "gcp-gke must not contain inline Secrets"; exit 1; fi
+	@node scripts/k8s-invariants.mjs
 	@echo "ok overlay invariants hold"
 
 verify: lint-go build-go test-go sqlc-check install typecheck test-shared test-web test-mobile k8s-validate ## Gate: every check that needs no Docker

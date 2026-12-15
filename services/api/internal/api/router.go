@@ -84,7 +84,6 @@ func NewRouter(o Options) http.Handler {
 		}
 		httpx.JSON(w, http.StatusOK, map[string]string{"status": "ready"})
 	})
-	r.Handle("/metrics", promhttp.HandlerFor(o.Registry, promhttp.HandlerOpts{}))
 
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Use(auth.Middleware(o.Verifier))
@@ -231,7 +230,7 @@ func accessLog(log *slog.Logger) func(http.Handler) http.Handler {
 			start := time.Now()
 			sw := &statusWriter{ResponseWriter: w}
 			next.ServeHTTP(sw, r)
-			if r.URL.Path == "/healthz" || r.URL.Path == "/readyz" || r.URL.Path == "/metrics" {
+			if r.URL.Path == "/healthz" || r.URL.Path == "/readyz" {
 				return
 			}
 			log.InfoContext(r.Context(), "http", "method", r.Method, "route", routePattern(r), "status", sw.status,
@@ -252,6 +251,15 @@ func routePattern(r *http.Request) string {
 type metrics struct {
 	requests *prometheus.CounterVec
 	duration *prometheus.HistogramVec
+}
+
+// MetricsHandler serves the registry for Prometheus. It is deliberately NOT
+// on the public router: cmd/api mounts it on a separate internal port
+// (METRICS_PORT) that the Service and Ingress never expose.
+func MetricsHandler(reg *prometheus.Registry) http.Handler {
+	mux := http.NewServeMux()
+	mux.Handle("GET /metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{}))
+	return mux
 }
 
 func newMetrics(reg *prometheus.Registry) *metrics {

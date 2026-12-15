@@ -13,6 +13,7 @@ resources:
   - secret-store.yaml
   - external-secrets.yaml
   - ingress.yaml
+  - backendconfig.yaml
   - hpa.yaml
   - pdb.yaml
 labels:
@@ -54,3 +55,4 @@ patches:
   - path: patches/ocr-config.yaml
   - path: patches/keycloak.yaml
   - path: patches/workload-identity.yaml
+  - path: patches/backend-services.yaml

@@ -89,13 +89,19 @@ func (g *GCS) DeletePrefix(ctx context.Context, prefix string) (int, error) {
 }
 
 func (g *GCS) SignedURL(_ context.Context, key string, ttl time.Duration, downloadName string) (string, error) {
-	opts := &gcs.SignedURLOptions{Scheme: gcs.SigningSchemeV4, Method: "GET", Expires: time.Now().Add(ttl)}
-	if cd := contentDisposition(downloadName); cd != "" {
-		opts.QueryParameters = url.Values{"response-content-disposition": {cd}}
-	}
-	u, err := g.bucket.SignedURL(key, opts)
+	u, err := g.bucket.SignedURL(key, gcsSignedURLOptions(ttl, downloadName))
 	if err != nil {
 		return "", fmt.Errorf("storage: gcs sign %s: %w", key, err)
 	}
 	return u, nil
+}
+
+// gcsSignedURLOptions is a V4, GET-only signature valid for ttl (GCS caps V4
+// at 7 days; Folio uses minutes).
+func gcsSignedURLOptions(ttl time.Duration, downloadName string) *gcs.SignedURLOptions {
+	opts := &gcs.SignedURLOptions{Scheme: gcs.SigningSchemeV4, Method: "GET", Expires: time.Now().Add(ttl)}
+	if cd := contentDisposition(downloadName); cd != "" {
+		opts.QueryParameters = url.Values{"response-content-disposition": {cd}}
+	}
+	return opts
 }

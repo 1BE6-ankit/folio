@@ -22,6 +22,13 @@ spec:
         - name: runtime-config
           configMap:
             name: folio-web-config
+        # nginx-unprivileged writes only its pid/temp files and proxy cache.
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: nginx-cache
+          emptyDir:
+            sizeLimit: 64Mi
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
@@ -43,12 +50,14 @@ spec:
               cpu: 500m
               memory: 256Mi
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              path: /healthz
               port: http
             initialDelaySeconds: 5
             periodSeconds: 15
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /healthz
               port: http
             initialDelaySeconds: 2
             periodSeconds: 5
@@ -57,7 +66,12 @@ spec:
               mountPath: /usr/share/nginx/html/config.json
               subPath: config.json
               readOnly: true
+            - name: tmp
+              mountPath: /tmp
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
           securityContext:
+            readOnlyRootFilesystem: true
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]

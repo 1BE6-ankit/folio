@@ -126,6 +126,21 @@ func (q *Queries) CreateScanJob(ctx context.Context, arg CreateScanJobParams) (O
 	return i, err
 }
 
+const deleteFinishedScanJobs = `-- name: DeleteFinishedScanJobs :execrows
+DELETE FROM ocr_scan_jobs
+WHERE status IN ('completed', 'failed') AND completed_at < $1::timestamptz
+`
+
+// Data minimisation: finished scans keep raw OCR output (merchant, items,
+// prices); it is only needed while the user reviews the draft.
+func (q *Queries) DeleteFinishedScanJobs(ctx context.Context, before time.Time) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteFinishedScanJobs, before)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const failScanJob = `-- name: FailScanJob :one
 UPDATE ocr_scan_jobs
 SET status = 'failed', error_message = $1,

@@ -11,6 +11,17 @@ spec:
         - name: api
           securityContext:
             readOnlyRootFilesystem: false
+          # Air compiles inside the pod: give the dev container room and time.
+          resources:
+            limits:
+              memory: 2Gi
+              cpu: "2"
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 72
       volumes:
         # Air's build output and the Go build cache live in /tmp in dev images.
         - name: tmp
@@ -28,6 +39,17 @@ spec:
         - name: ocr
           securityContext:
             readOnlyRootFilesystem: false
+          # Air compiles inside the pod: give the dev container room and time.
+          resources:
+            limits:
+              memory: 2Gi
+              cpu: "2"
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 72
       volumes:
         # Air's build output and the Go build cache live in /tmp in dev images.
         - name: tmp
@@ -47,6 +69,23 @@ spec:
         runAsGroup: 1000
       containers:
         - name: web
+          # Vite writes its dep-optimizer cache under node_modules/.vite, and
+          # has no /healthz: probe the port instead.
+          securityContext:
+            readOnlyRootFilesystem: false
+          livenessProbe:
+            httpGet: null
+            tcpSocket:
+              port: http
+          readinessProbe:
+            httpGet: null
+            tcpSocket:
+              port: http
+          # The Vite dev server needs far more than production nginx.
+          resources:
+            limits:
+              memory: 1536Mi
+              cpu: "2"
           env:
             # Vite dev server proxies /api to the in-cluster API (same origin as the ingress).
             - name: FOLIO_API_PROXY

@@ -11,8 +11,9 @@ import (
 
 // Config holds all runtime settings for the core API.
 type Config struct {
-	Port     int
-	LogLevel string
+	Port        int
+	MetricsPort int // internal Prometheus listener; 0 disables
+	LogLevel    string
 
 	DatabaseURL string
 
@@ -56,11 +57,16 @@ type Config struct {
 	RecurringFutureMonths int
 	JanitorInterval       time.Duration
 	OrphanUploadAge       time.Duration
+	ScanRetention         time.Duration
 }
 
 // Load reads configuration from the environment, applying local-dev defaults.
 func Load() (Config, error) {
 	port, err := intEnv("API_PORT", 8080)
+	if err != nil {
+		return Config{}, err
+	}
+	metricsPort, err := intEnv("METRICS_PORT", 9090)
 	if err != nil {
 		return Config{}, err
 	}
@@ -105,6 +111,10 @@ func Load() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
+	scanRetention, err := durationEnv("SCAN_RETENTION", 30*24*time.Hour)
+	if err != nil {
+		return Config{}, err
+	}
 	orphanAge, err := durationEnv("ORPHAN_UPLOAD_AGE", 24*time.Hour)
 	if err != nil {
 		return Config{}, err
@@ -140,7 +150,9 @@ func Load() (Config, error) {
 		RecurringFutureMonths: future,
 		JanitorInterval:       janitor,
 		OrphanUploadAge:       orphanAge,
+		ScanRetention:         scanRetention,
 		Port:                  port,
+		MetricsPort:           metricsPort,
 		LogLevel:              str("API_LOG_LEVEL", "info"),
 		DatabaseURL:           str("DATABASE_URL", ""),
 		KeycloakIssuerURL:     str("KEYCLOAK_ISSUER_URL", "http://localhost:8180/realms/folio"),

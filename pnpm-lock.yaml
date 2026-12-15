@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      js-yaml:
+        specifier: 4.3.3
+        version: 4.3.3
       typescript:
         specifier: ~5.9.0
         version: 5.9.3

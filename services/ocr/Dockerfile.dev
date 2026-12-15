@@ -2,12 +2,15 @@
 ARG GO_VERSION=1.27
 FROM golang:${GO_VERSION}-alpine
 RUN apk add --no-cache git ca-certificates && go install github.com/air-verse/air@latest
-ENV CGO_ENABLED=0 GOWORK=off GOCACHE=/tmp/go-cache GOMODCACHE=/go/pkg/mod
+# GOCACHE lives outside /tmp: the pod mounts an emptyDir over /tmp, which would hide a warm cache.
+ENV CGO_ENABLED=0 GOWORK=off GOCACHE=/go-cache GOMODCACHE=/go/pkg/mod
 RUN addgroup -g 65532 folio && adduser -D -u 65532 -G folio folio \
-    && mkdir -p /src /tmp/air /tmp/go-cache && chown -R 65532:65532 /src /tmp/air /tmp/go-cache /go
+    && mkdir -p /src /tmp/air /go-cache && chown -R 65532:65532 /src /tmp/air /go-cache /go
 WORKDIR /src
 USER 65532:65532
 COPY --chown=65532:65532 go.mod go.sum* ./
 RUN go mod download
 COPY --chown=65532:65532 . .
+# Warm the build cache so Air's first in-cluster build is quick and fits the memory limit.
+RUN go build -tags nodynamic -o /tmp/prewarm ./cmd/ocr && rm /tmp/prewarm
 CMD ["air", "-c", ".air.toml"]

@@ -52,3 +52,9 @@ RETURNING id, workspace_id, status;
 -- job from being requeued as stale; 0 rows means it was taken away.
 UPDATE ocr_scan_jobs SET started_at = now()
 WHERE workspace_id = @workspace_id AND id = @id AND status = 'processing';
+
+-- name: DeleteFinishedScanJobs :execrows
+-- Data minimisation: finished scans keep raw OCR output (merchant, items,
+-- prices); it is only needed while the user reviews the draft.
+DELETE FROM ocr_scan_jobs
+WHERE status IN ('completed', 'failed') AND completed_at < @before::timestamptz;

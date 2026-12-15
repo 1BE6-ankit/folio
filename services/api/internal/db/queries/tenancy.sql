@@ -108,3 +108,11 @@ SELECT EXISTS (SELECT 1 FROM erased_subjects WHERE subject_hash = @subject_hash)
 -- name: ListExportObjectKeys :many
 SELECT object_key::text FROM data_export_jobs
 WHERE workspace_id = @workspace_id AND object_key IS NOT NULL;
+
+-- name: FailStaleExportJobs :many
+-- Exports are built in-process; a job still pending/processing long after the
+-- build timeout was orphaned by a restart. Fail it so the user can retry.
+UPDATE data_export_jobs
+SET status = 'failed', error_message = 'export was interrupted; please request a new one', completed_at = now()
+WHERE status IN ('pending', 'processing') AND created_at < @stale_before::timestamptz
+RETURNING workspace_id, id;

@@ -34,6 +34,8 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+            - name: metrics
+              containerPort: 9090
           envFrom:
             - configMapRef:
                 name: folio-api-config
@@ -46,6 +48,13 @@ spec:
             limits:
               cpu: "1"
               memory: 512Mi
+          # Startup (migrations, first JWKS fetch) gets up to 2 min before liveness applies.
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 24
           livenessProbe:
             httpGet:
               path: /healthz

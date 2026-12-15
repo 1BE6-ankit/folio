@@ -26,6 +26,13 @@ func exportDTO(j gen.DataExportJob) ExportJobDTO {
 		CreatedAt: j.CreatedAt, CompletedAt: j.CompletedAt, ExpiresAt: j.ExpiresAt}
 }
 
+// exportBuildTimeout bounds one in-process export build. A job still pending
+// or processing well past it was orphaned by a restart: the Janitor fails it.
+const (
+	exportBuildTimeout = 30 * time.Minute
+	exportStaleAfter   = exportBuildTimeout + 15*time.Minute
+)
+
 // CreateExport queues a full-workspace GDPR export (Art. 15 / 20) and builds
 // it in the background. Poll GetExport for the download link.
 func (s *Service) CreateExport(ctx context.Context, t Tenant) (ExportJobDTO, error) {
@@ -36,7 +43,7 @@ func (s *Service) CreateExport(ctx context.Context, t Tenant) (ExportJobDTO, err
 	s.bg.Add(1)
 	go func() {
 		defer s.bg.Done()
-		ctx, cancel := context.WithTimeout(s.bgCtx, 30*time.Minute)
+		ctx, cancel := context.WithTimeout(s.bgCtx, exportBuildTimeout)
 		defer cancel()
 		if err := s.runExport(ctx, t, job.ID); err != nil {
 			s.Log.Error("gdpr export failed", "job", job.ID, "err", err)
@@ -380,7 +387,19 @@ func (s *Service) Janitor(ctx context.Context, orphanAge time.Duration) error {
 			s.deleteObjects(ctx, []string{*e.ObjectKey})
 		}
 	}
+	stale, err := s.Q.FailStaleExportJobs(ctx, s.Now().Add(-exportStaleAfter))
+	if err != nil {
+		return err
+	}
+	for _, e := range stale {
+		// A build interrupted mid-upload may have left a partial archive.
+		s.deleteObjects(ctx, []string{storage.ExportKey(e.WorkspaceID, e.ID)})
+	}
 	if _, err := s.RequeueStaleScans(ctx); err != nil {
+		return err
+	}
+	purgedScans, err := s.Q.DeleteFinishedScanJobs(ctx, s.Now().Add(-s.Cfg.ScanRetention))
+	if err != nil {
 		return err
 	}
 	orphans, err := s.Q.DeleteOrphanAttachments(ctx, s.Now().Add(-orphanAge))
@@ -390,8 +409,9 @@ func (s *Service) Janitor(ctx context.Context, orphanAge time.Duration) error {
 	for _, o := range orphans {
 		s.deleteObjects(ctx, []string{o.ObjectKey})
 	}
-	if len(expired)+len(orphans) > 0 {
-		s.Log.Info("janitor cleanup", "expired_exports", len(expired), "orphan_uploads", len(orphans))
+	if len(expired)+len(stale)+len(orphans) > 0 || purgedScans > 0 {
+		s.Log.Info("janitor cleanup", "expired_exports", len(expired), "stale_exports", len(stale),
+			"orphan_uploads", len(orphans), "purged_scan_jobs", purgedScans)
 	}
 	return nil
 }

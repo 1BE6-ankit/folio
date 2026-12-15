@@ -6,6 +6,8 @@ metadata:
     app.kubernetes.io/name: folio-api
 data:
   API_PORT: "8080"
+  # /metrics is served only here: the Service and Ingress expose port http alone.
+  METRICS_PORT: "9090"
   API_LOG_LEVEL: info
   KEYCLOAK_REALM: folio
   # Public issuer (matches `iss` in browser/device tokens) vs. internal JWKS URL.
